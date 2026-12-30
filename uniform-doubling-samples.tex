@@ -32,17 +32,15 @@ The uniform doubling condition, introduced by Shmalo as a property of a training
 that yields stability of accuracy for deep neural networks with piecewise linear
 activation, asks that widening a truncated slab either multiply the number of data
 points in it or reach a fixed fraction of all of them. We prove that independent samples
-have this property with high probability. Let $\mu$ be a probability measure with density
-bounded above and below on a convex body in $\R^n$. For all truncation sets whose regions
-contain a ball of fixed radius and all large $N$, with probability at least $1-1/N$ a
-sample of size $N$ satisfies the condition with constants independent of $N$, at all
-scales above a multiple of $(\log N/N)^{1/n}$. With $n$ or more truncations and a small
-radius the rate cannot be improved for the family of all such sets. For a convex body
-with $C^2$ boundary cut by $k\le n-2$ half-spaces in general position we obtain the exact
-critical scale $(\log N/N)^{2/(n+1+k)}$, with matching bounds including the logarithm,
-under a curvature condition that is automatic when $k=0$. The proof uses a
-one-dimensional dichotomy for log-concave profiles, the Brunn--Minkowski inequality, a
-lower bound for the caps of a truncated body and Vapnik--Chervonenkis deviation bounds.
+from a density bounded above and below on a convex body in $\R^n$ have this property
+with high probability. For all truncation sets whose regions contain a ball of fixed
+radius it holds at all scales above a multiple of $(\log N/N)^{1/n}$, and for $n$ or
+more truncations and a small radius this rate cannot be improved. For a body with $C^2$
+boundary and one set of $k$ half-spaces in general position we find the critical scale.
+For $k\le n-2$ it is $(\log N/N)^{2/(n+1+k)}$, under a curvature condition that is
+automatic when $k=0$. For $k=n-1$, when the hyperplanes meet on the boundary, it is
+$N^{-1/n}$: the logarithm disappears. The proofs use the Brunn--Minkowski inequality and
+Vapnik--Chervonenkis bounds, applied in the last case near the two corners.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
@@ -194,9 +192,29 @@ to $1$ the condition fails for every global scaling factor below $c\lambda_N$.
 For $k=0$ there is nothing to assume in (ii), since the boundary of a convex body with
 $C^2$ boundary has a point of positive curvature. So for every such body the critical
 scale without truncation is $N^{-2/(n+1)}$ up to the logarithm, and, under the condition of (ii), each further
-truncation slows it: the exponent runs from $2/(n+1)$ down to $2/(2n-1)$ at $k=n-2$. A
-ball cut by $k$ orthogonal half-spaces through its centre is an example. The proof is in
-Section~\ref{sec:ball}.
+truncation slows it: the exponent runs from $2/(n+1)$ down to $2/(2n-1)$ at $k=n-2$. A ball cut by $k$ orthogonal half-spaces through its centre is an example.
+
+With one truncation fewer than the dimension the logarithm disappears.
+
+\begin{theorem}[$n-1$ truncations]\label{thm:corner}
+Let $n\ge2$, let $K$ and $\mu$ be as in Theorem~\ref{thm:ball}, and let $\mathcal L$
+consist of a single truncation set of size $n-1$ in general position with $K$.
+\begin{enumerate}
+\item[(i)] There are constants $\kappa,\delta,A_0>0$, depending only on $K$, the
+truncation set and the bounds in \eqref{eq:density}, such that for every $A\ge A_0$ and
+all large $N$, with probability at least $1-4/A$, the uniform doubling condition with
+constants $\kappa$, $\delta$, $\sigma=1$, $\beta=D$ holds with global scaling factor
+$AN^{-1/n}$.
+\item[(ii)] Suppose that the hyperplanes $v_i\cdot y=t_i$ have a common point on
+$\partial K$. For fixed $\kappa>1$ and $\delta,\sigma,\beta,a>0$ there is $c>0$ such that
+for all large $N$, with probability at least $c$, the condition fails for every global
+scaling factor below $aN^{-1/n}$.
+\end{enumerate}
+\end{theorem}
+
+So in this case the critical scale is exactly $N^{-1/n}$, and the transition is not sharp:
+at every fixed large multiple of $N^{-1/n}$ the condition fails with a probability which
+is small but stays away from $0$. Both proofs are in Section~\ref{sec:ball}.
 
 \subsection*{Method}
 
@@ -812,7 +830,7 @@ unit normal at $p\in\partial K$, and $v_i\cdot y\le t_i$, $i\le k$, is a truncat
 general position with $K$, with region $G$.
 
 \begin{lemma}[Caps of a truncated body]\label{lem:caps}
-Let $k\le n-1$. There are constants $a,h_0>0$, depending on $K$ and the truncation set,
+Let $k\le n-1$. There are constants $a>0$ and $h_0\in(0,1]$, depending on $K$ and the truncation set,
 such that for every unit vector $u$ and every $h\in(0,h_0]$, with
 $M:=\max_{y\in G}u\cdot y$,
 \[
@@ -875,7 +893,9 @@ $t_+-t_-\ge2r_0$, Lemma~\ref{lem:caps} gives, for $0<L\le\min\{h_0,r_0\}$,
 \[
 \vol\{y\in G:\ |u\cdot(y-x)|\le L\}\ge a\,L^{(n+1+k)/2}.
 \]
-Hence \eqref{eq:mass-big} holds for all $w\ge\ell$, where
+For $L>\min\{h_0,r_0\}$ the volume is at least its value at $\min\{h_0,r_0\}$, a constant,
+which exceeds $32u_N/\rho_{\min}$ for large $N$. Hence \eqref{eq:mass-big} holds for all
+$w\ge\ell$, where
 \[
 \ell:=\frac{2}{\kappa-1}\Bigl(\frac{32\,u_N}{\rho_{\min}a}\Bigr)^{2/(n+1+k)}
 \]
@@ -925,6 +945,155 @@ $\min\{\delta,(1+\sigma)/N\}$ for large $N$, so the condition fails at the first
 scale of every scaling factor below $\ell^-$.
 \end{proof}
 
+\subsection{One truncation fewer than the dimension}
+
+Let now $k=n-1$, and let $Q$ be the set of points of $\partial K$ which lie on all $n-1$
+hyperplanes $v_i\cdot y=t_i$. These points belong to $G$. At such a point $p$ the vectors
+$\mathbf n_p,v_1,\dots,v_{n-1}$ form a basis, so the hyperplanes meet in a line which is
+not tangent to $K$ at $p$. Hence $Q$ has at most two points, which we call the corners.
+By compactness there are $\varepsilon_2,g_0>0$ such that every $p\in\partial K\cap G$ with
+$t_i-v_i\cdot p\le\varepsilon_2$ for all $i$ is close to a corner, and the Gram matrix of
+$\mathbf n_p,v_1,\dots,v_{n-1}$ has smallest eigenvalue at least $g_0$ there. We put
+$\alpha_{\max}:=\sqrt{n/g_0}$.
+
+\begin{lemma}[Caps near a corner]\label{lem:corner}
+There are $c,h_0>0$ with the following property. Let $u$ be a unit vector with maximum $M$
+on $G$, attained at $p\in\partial K\cap G$ with $t_i-v_i\cdot p\le\varepsilon_2$ for all
+$i$, and write $u=\alpha_0\mathbf n_p+\sum_{i<n}\alpha_iv_i$ with all coefficients
+nonnegative and $\alpha_i=0$ if $v_i\cdot p<t_i$. Then for $0<h\le h_0$
+\[
+\vol\{y\in G:\ u\cdot y\ge M-h\}\;\ge\;
+c\,\min\Bigl\{\frac h{\alpha_0},1\Bigr\}\prod_{i=1}^{n-1}
+\min\Bigl\{\sqrt h,\frac h{\alpha_i}\Bigr\},
+\]
+where $h/0:=\infty$.
+\end{lemma}
+
+\begin{proof}
+The representation of $u$ exists because $p$ maximises $u$ on $G$, and
+$\sum_{i<n}\alpha_i+\alpha_0\le\alpha_{\max}$ as $|u|=1$. Let $f_0,\dots,f_{n-1}$ be the
+basis dual to $\mathbf n_p,v_1,\dots,v_{n-1}$, take $r_1$ as in the proof of
+Lemma~\ref{lem:caps}, let $c_1>0$ be small, and consider
+\[
+y=p-sf_0-\sum_{i<n}b_if_i,\qquad \frac{s_1}2\le s\le s_1:=c_1\min\Bigl\{\frac h{\alpha_0},
+1\Bigr\},\qquad 0\le b_i\le c_1\min\Bigl\{\sqrt h,\frac h{\alpha_i}\Bigr\}.
+\]
+Then $\mathbf n_p\cdot(p-y)=s$ and $v_i\cdot(p-y)=b_i$, so $v_i\cdot y\le t_i$, and
+$|y-p|^2\le\bigl(s^2+\sum b_i^2\bigr)/g_0$. If $h\le\min\{1,\alpha_{\max}\}$, then
+$s\ge c_1h/(2\alpha_{\max})$, and therefore $|y-p|^2\le2r_1s$ when $c_1$ is small. Hence
+$y\in B(p-r_1\mathbf n_p,r_1)\subset K$. Finally
+$u\cdot(p-y)=\alpha_0s+\sum\alpha_ib_i\le nc_1h\le h$. The volume of this set of points is
+at least $(s_1/2)\prod_ic_1\min\{\sqrt h,h/\alpha_i\}$, because the Gram determinant of
+unit vectors is at most $1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:corner}(i)]
+Let $r_0$ be the radius of a ball in $G$, and take $\kappa$, $\delta$, $u_N$ and
+$\delta_0$ as in the proof of Theorem~\ref{thm:main}. Let $A\ge A_0$ and
+$w\ge AN^{-1/n}$. On the event of Lemma~\ref{lem:relvc} for $\mathcal C_{n,k}$ with
+$\varepsilon=1/N$, the argument given there proves \eqref{eq:goal} for every truncated slab
+with $\mu(S_{\kappa w})\ge32u_N$. It remains to treat the \emph{light} slabs, those with
+$\mu(S_{\kappa w})<32u_N$ and a sample point $x\in S_w$. Put $L:=(\kappa-1)w/2$, so that
+$L\ge AN^{-1/n}$ and $\kappa w\le3L$, and let $\Sigma:=\{y\in G:\ |u\cdot(y-x)|\le L\}$,
+which is contained in $S_{\kappa w}$. Constants $C_1,C_2,\dots$ below depend only on $K$,
+the truncation set and $\mu$.
+
+\emph{The slab lies near one end.} Let $g(t):=\vol_{n-1}(G\cap\{u\cdot y=t\})$ for $t$ in
+the range of $u\cdot y$ on $G$. By the Brunn--Minkowski inequality $g^{1/(n-1)}$ is
+concave. Let $t_*$ maximise $g$; then $g(t_*)\ge c_0:=\omega_nr_0^n/D$. Suppose that
+$|u\cdot x-t_*|\le L$. The part $J$ of $[u\cdot x-L,u\cdot x+L]$ inside the range contains
+$t_*$ and has length at least $\min\{L,r_0\}$, and concavity gives
+$\int_Jg\ge g(t_*)|J|/n$. So $\vol\Sigma\ge c_0\min\{L,r_0\}/n$, which for $n\ge2$ and
+large $N$ contradicts $\rho_{\min}\vol\Sigma<32u_N$. Changing $u$ to $-u$ if necessary, we
+get $u\cdot x-L>t_*$. Let $M:=\max_Gu\cdot y$, $d_x:=M-u\cdot x$ and
+$C(h):=\{y\in G:u\cdot y\ge M-h\}$. Since $g$ does not increase on $[t_*,M]$,
+\[
+\vol\Sigma\;\ge\;\int_{u\cdot x-L}^{u\cdot x}g\;\ge\;\max\bigl\{Lg(u\cdot x),\
+\vol C(L)\bigr\},\qquad g(u\cdot x)\ge c_0\Bigl(\frac{d_x}{D}\Bigr)^{n-1}.
+\]
+
+\emph{The end is a corner.} Put $\Theta:=\vol\Sigma/L^n$, and let $p$ be an extreme point
+of the face of $G$ on which $u\cdot y=M$. As in Lemma~\ref{lem:caps}, $p\in\partial K$ and
+$\vol C(L)\ge aL^n$ for small $L$. Since $\vol\Sigma<32u_N/\rho_{\min}$, it follows that
+$L\le C_1(\log N/N)^{1/n}$ and $a\le\Theta\le C_2\log N$. We may take
+$\varepsilon_1\le\varepsilon_2$ in the proof of Lemma~\ref{lem:caps}. If
+$t_i-v_i\cdot p>\varepsilon_2$ for some $i$, that proof gives
+$\vol C(L)\ge aL^{n-1/2}\ge aN^{-1+1/(2n)}$, which is too large. So
+Lemma~\ref{lem:corner} applies with $h=L$, and $\vol C(L)\le\Theta L^n$ reads
+\[
+\min\Bigl\{\frac1{\alpha_0},\frac1L\Bigr\}\prod_{i<n}\min\Bigl\{\frac1{\sqrt L},
+\frac1{\alpha_i}\Bigr\}\le\frac{\Theta}{c}.
+\]
+Each of the $n$ factors is bounded below by a positive constant, so each is at most
+$C_3\Theta$. For large $N$ we have $C_3\Theta<L^{-1/2}$, hence $1/\alpha_j\le C_3\Theta$
+for $j=0,\dots,n-1$. In particular every $\alpha_i$ is positive, so $p$ lies on all the
+hyperplanes: $p\in Q$.
+
+\emph{The whole slab is close to the corner.} Let $y\in S_{\kappa w}\cap K$. Then $y\in G$
+and $|u\cdot(y-x)|\le\kappa w\le3L$. Also $c_0L(d_x/D)^{n-1}\le\Theta L^n$, so
+$d_x\le C_4\Theta L$. Hence $u\cdot(p-y)\le d_x+3L\le C_5\Theta L$. Here
+\[
+u\cdot(p-y)=\alpha_0\,\mathbf n_p\cdot(p-y)+\sum_{i<n}\alpha_i\,(t_i-v_i\cdot y)
+\]
+is a sum of nonnegative terms, so all the numbers $\mathbf n_p\cdot(p-y)$ and
+$t_i-v_i\cdot y$ are at most $C_3C_5\Theta^2L$, and therefore $|y-p|\le C_6\Theta^2L$.
+
+Put $\Lambda:=N\mu(S_{\kappa w})$ and $\lambda_0:=\rho_{\min}aA^n$. Since
+$\vol\Sigma=\Theta L^n\ge\Theta A^n/N$, we have $\Lambda\ge\rho_{\min}\Theta A^n\ge
+\lambda_0$. Take $j\ge0$ with $2^j\lambda_0\le\Lambda<2^{j+1}\lambda_0$. Then
+$\Theta\le2^{j+1}a$ and $L^n=\vol\Sigma/\Theta\le2^{j+1}A^n/N$. Consequently
+\[
+S_{\kappa w}\cap K\subset R_j:=K\cap\bigcup_{p\in Q}B(p,r_j),\qquad
+r_j:=C_7\,8^j\,AN^{-1/n}.
+\]
+Note that $2^j\lambda_0<32Nu_N=O(\log N)$, so that $r_j\to0$.
+
+\emph{Sampling near the corners.} If $Q$ is empty, there are no light slabs. Otherwise let
+$\theta_j:=N\mu(R_j)$, so that $C_8^{-1}8^{jn}A^n\le\theta_j\le C_8\,8^{jn}A^n$, and let
+$m_j$ be the number of sample points in $R_j$. By the Chernoff bound
+$\PP(|m_j-\theta_j|>\theta_j/10)\le2e^{-\theta_j/300}$. Given $m_j=m$, these points are
+independent with law $\mu(\cdot\cap R_j)/\mu(R_j)$. Apply Lemma~\ref{lem:relvc} to them,
+with $\varepsilon_j:=2^{-j}/A$, and multiply by $m$: with conditional probability at least
+$1-\varepsilon_j$, every $C\in\mathcal C_{n,k}$ satisfies
+\[
+e-Z\le\sqrt{eU},\qquad Z-e\le\sqrt{ZU},
+\]
+where $Z$ is the number of sample points in $C\cap R_j$, $e:=m\mu(C\cap R_j)/\mu(R_j)$ and
+$U:=4\bigl(d\log(2em/d)+\log(8/\varepsilon_j)\bigr)$, with $d=d_{n,k}$. When
+$|m-\theta_j|\le\theta_j/10$ we have $U\le C_9(1+j+\log A)$.
+
+Now take a light slab of level $j$, and write $Z_w,e_w$ and $Z_{\kappa w},e_{\kappa w}$ for
+these quantities for $S_w$ and $S_{\kappa w}$. Then $e_{\kappa w}=m\Lambda/\theta_j\ge
+0.9\cdot2^j\lambda_0\ge1000\,U$ if $A_0$ is large, so $Z_{\kappa w}\ge0.96\,e_{\kappa w}$.
+Since $\mu(S_{\kappa w})<32u_N<\delta_0$, Proposition~\ref{prop:population} gives
+$\mu(S_{\kappa w})\ge11\mu(S_w)$, that is, $e_w\le e_{\kappa w}/11$. If we had
+$Z_w>0.4\,e_{\kappa w}$, then $\sqrt{U/Z_w}\le0.05$ and
+$0.95\,Z_w\le e_w\le e_{\kappa w}/11$, which is impossible. So
+$2Z_w\le0.8\,e_{\kappa w}\le Z_{\kappa w}$, which is \eqref{eq:goal}.
+
+The events used are indexed by $j$ alone, so they serve all slabs and all scales at once,
+and a light slab has a level with $2^j\lambda_0<32Nu_N$. Only these levels are needed, and
+for them $r_j\to0$ uniformly. So the probability that one of the events fails is at most
+$1/N+\sum\bigl(2^{-j}/A+2e^{-\theta_j/300}\bigr)\le4/A$, the sum being over these $j$, for
+$A\ge A_0$ and $N\ge A$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:corner}(ii)]
+Let $p\in Q$, let $N_p:=|\mathbf n_p+\sum v_i|$ and $u_p:=(\mathbf n_p+\sum v_i)/N_p$, and
+let $C_p(h)$ be the cap from the proof of Theorem~\ref{thm:ball}(ii). The $n$ numbers
+$\mathbf n_p\cdot(p-y)$ and $t_i-v_i\cdot y$ are coordinates of $y$, and on $C_p(h)$ each
+lies in $[0,h]$. So $\vol C_p(h)\le C'h^n$, while Lemma~\ref{lem:caps} gives
+$\vol C_p(h)\ge c'h^n$ for small $h$. Put $h_N:=N^{-1/n}$ and $h_N':=(1+N_p\kappa a/2)h_N$.
+Let $E$ be the event that $C_p(h_N)$ holds a sample point $x$ and that $C_p(h_N')$ holds no
+other. Then $\PP(E)\ge N\mu(C_p(h_N))\,(1-\mu(C_p(h_N')))^{N-1}$ for large $N$, and the
+right-hand side is bounded away from $0$. On $E$ take $w<aN^{-1/n}$ and the slabs of widths
+$w$ and $\kappa w$ about $x$ in the direction $u_p$. A point $y\in G$ of the wider one has
+$u_p\cdot(p-y)\le u_p\cdot(p-x)+\kappa w/2$, so it lies in $C_p(h_N')$. Hence both slabs
+hold the sample point $x$ and no other. Their empirical mass $1/N$ is smaller than
+$\min\{\delta,(1+\sigma)/N\}$ for large $N$, so the condition fails at the first grid scale
+of every scaling factor below $aN^{-1/n}$.
+\end{proof}
+
 \section{Stability of accuracy for i.i.d.\ data}\label{sec:corollary}
 
 Theorem~\ref{thm:main} supplies the doubling hypothesis of
@@ -940,10 +1109,13 @@ accuracy bound is for a given network is not examined here.
 \section*{Open problems}
 
 \begin{enumerate}
-\item \emph{$n-1$ truncations.} For $k=n-1$, is the logarithm in the upper bound
-$(\log N/N)^{1/n}$ of Theorem~\ref{thm:ball}(i) needed? The proof of
-Theorem~\ref{thm:ball}(ii) packs many disjoint caps along the set where all $k$
-hyperplanes meet $\partial K$, and for $k=n-1$ that set is finite.
+\item \emph{The law at the critical scale.} For $n-1$ truncations meeting on $\partial K$,
+does the probability that the condition holds with factor $aN^{-1/n}$ converge as
+$N\to\infty$? Theorem~\ref{thm:corner} keeps it away from $1$ for every $a$, and away from $0$ only for
+large $a$. The proof puts
+the slabs which matter within a bounded multiple of $N^{-1/n}$ of the corners, so the
+limit should be a probability for a Poisson process in a simplicial cone. Our bounds are
+union bounds and give no limit.
 \item \emph{Flat or degenerate boundaries.} What is the critical scale when the curvature
 of $\partial K$ vanishes along the common boundary, for instance when $K$ is a polytope,
 or when the hyperplanes are not in general position? Lemma~\ref{lem:caps} uses a ball of
@@ -986,8 +1158,7 @@ This work is part of a broader research project on the use of AI in mathematical
 research. The author directed the work and is responsible for the content of the paper
 and for decisions concerning its dissemination. Anthropic Claude proved the theorem and wrote the text. Further Claude sessions
 checked the proofs and the account of earlier work and added
-Proposition~\ref{prop:optimal}, Remark~\ref{rem:kappa} and Theorem~\ref{thm:ball} with its
-proof. Checks
+Proposition~\ref{prop:optimal}, Remark~\ref{rem:kappa} and Theorems~\ref{thm:ball} and~\ref{thm:corner} with their proofs. Checks
 by AI systems do not constitute external peer review.
 
 \section*{Table of symbols}
@@ -1013,6 +1184,9 @@ $\ell_N^-$, $\ell^-$ & scales below which the condition fails\\
 $G$, $\lambda_N$ & truncated body and its critical scale (Theorem~\ref{thm:ball})\\
 $\mathbf n_p$, $C_p(h)$ & outer normal and cap at a boundary point\\
 $a$, $h_0$ & constants of Lemma~\ref{lem:caps}\\
+$Q$ & the corners, for $n-1$ truncations\\
+$\Theta$, $\Lambda$ & relative volume and expected count of a light slab\\
+$R_j$, $r_j$ & neighbourhood of the corners at level $j$\\
 \hline
 \end{tabular}
 \end{center}
