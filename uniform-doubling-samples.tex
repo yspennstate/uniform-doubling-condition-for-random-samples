@@ -31,17 +31,17 @@
 The uniform doubling condition, introduced by Shmalo as a property of a training set
 that yields stability of accuracy for deep neural networks with piecewise linear
 activation, asks that widening a truncated slab either multiply the number of data
-points in it or reach a fixed fraction of all of them. We prove that independent
-samples have this property with high probability. Let $\mu$ be a probability measure
-with density bounded above and below on a convex body $K\subset\R^n$. For every family
-of truncation sets whose truncation regions contain a ball of radius $r_0$, and for all
-large $N$, a sample of size $N$ from $\mu$ satisfies the condition with constants that do
-not depend on $N$, at all scales above a constant multiple of $(\log N/N)^{1/n}$, with
-probability at least $1-1/N$. With $n$ or more truncations and $r_0$ small, the rate cannot be improved for the family of all such truncation sets. For uniform data in a ball without truncation it improves to
-$(\log N/N)^{2/(n+1)}$. The proof uses a one-dimensional dichotomy for densities with a
-log-concave profile, the Brunn--Minkowski inequality, a cone volume estimate and
-Vapnik--Chervonenkis relative deviation bounds. The thickness assumption on the
-truncation regions cannot be dropped.
+points in it or reach a fixed fraction of all of them. We prove that independent samples
+have this property with high probability. Let $\mu$ be a probability measure with density
+bounded above and below on a convex body in $\R^n$. For all truncation sets whose regions
+contain a ball of fixed radius and all large $N$, with probability at least $1-1/N$ a
+sample of size $N$ satisfies the condition with constants independent of $N$, at all
+scales above a multiple of $(\log N/N)^{1/n}$. With $n$ or more truncations and a small
+radius the rate cannot be improved for the family of all such sets. For the unit ball cut by $k\le n-2$
+orthogonal half-spaces through its centre we obtain the exact critical scale
+$(\log N/N)^{2/(n+1+k)}$, with matching bounds including the logarithm. The proof uses a
+one-dimensional dichotomy for log-concave profiles, the Brunn--Minkowski inequality, a
+lower bound for caps of the truncated ball and Vapnik--Chervonenkis deviation bounds.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
@@ -159,9 +159,34 @@ that direction, from the rest of the sample by a gap of order $N^{-2/(n+1)}$.  A
 of width below that gap captures this single point at all scales until the gap is
 crossed, so the uniform doubling condition with $\sigma\le1$, $\delta\ge2/N$ forces
 $\ell\ge c\,N^{-2/(n+1)}$.  Thus the finest scale at which the condition can hold is in general bounded below by
-a power of $N$. In the ball without truncation this power is the right one up to
-logarithms (Proposition~\ref{prop:ball}).
+a power of $N$. In the ball this is the right power up to logarithms (Theorem~\ref{thm:ball}
+with $k=0$).
 \end{example}
+
+\subsection*{The exact scale in a truncated ball}
+
+In a ball the truncations decide the rate, and it can be found exactly.
+
+\begin{theorem}[Truncated ball]\label{thm:ball}
+Let $K=B^n_1$, let $\mu$ satisfy \eqref{eq:density}, and let $\mathcal L$ consist of the
+single truncation set $y_1\le0,\dots,y_k\le0$, which is empty if $k=0$. Put
+\[
+\lambda_N:=\Bigl(\frac{\log N}{N}\Bigr)^{2/(n+1+k)}.
+\]
+\begin{enumerate}
+\item[(i)] Let $0\le k\le n-1$. There are constants $\kappa,\delta,C>0$, depending only on
+$n$ and the bounds in \eqref{eq:density}, such that for all large $N$, with probability at
+least $1-\frac1N$, the uniform doubling condition with constants $\kappa$, $\delta$,
+$\sigma=1$, $\beta=2$ holds with global scaling factor $C\lambda_N$.
+\item[(ii)] Let $0\le k\le n-2$, and let $\kappa>1$ and $\delta,\sigma,\beta>0$ be fixed.
+There is $c>0$ such that with probability tending to $1$ the condition fails for every
+global scaling factor below $c\lambda_N$.
+\end{enumerate}
+\end{theorem}
+
+So the critical scale is $N^{-2/(n+1)}$ up to the logarithm in the ball, and each further
+truncation slows it: the exponent runs from $2/(n+1)$ down to $2/(2n-1)$ at $k=n-2$. The
+proof is in Section~\ref{sec:ball}.
 
 \subsection*{Method}
 
@@ -214,7 +239,8 @@ Section~\ref{sec:1d} proves the one-dimensional dichotomy.
 Section~\ref{sec:population} proves the population doubling property.
 Section~\ref{sec:empirical} proves Theorem~\ref{thm:main}.
 Section~\ref{sec:sharp} contains the examples of sharpness and the matching bounds, and
-Section~\ref{sec:corollary} states the corollary for stability of accuracy. The
+Section~\ref{sec:corollary} states the corollary for stability of accuracy. Section~\ref{sec:ball} proves
+Theorem~\ref{thm:ball}. The
 symbols are listed in the table before the references.
 
 \section{Preliminaries}\label{sec:prelim}
@@ -749,37 +775,6 @@ $\min\{\delta,(1+\sigma)/N\}$ for large $N$. A scaling factor $\ell<\ell_N^-$ ha
 grid scale $w=\ell$ in this range.
 \end{proof}
 
-\begin{proposition}[The ball without truncation]\label{prop:ball}
-Let $K$ be the unit ball, $\mu$ the uniform measure, and $\mathcal L$ a family of
-truncation sets whose truncation regions are all of $K$. With $\kappa=151$, $\sigma=1$,
-$\delta=3/32$ and any $\beta>0$, for all large $N$ the uniform doubling condition holds
-with probability at least $1-\frac1N$ with the global scaling factor
-\[
-\ell_N^{\circ}:=\frac{2}{\kappa-1}\Bigl(\frac{32\,u_N}{c_n}\Bigr)^{2/(n+1)},
-\qquad c_n:=\frac{2\,\omega_{n-1}}{(n+1)\,\omega_n},
-\]
-where $\omega_0:=1$, and where $u_N$ is the quantity defined in the proof of
-Theorem~\ref{thm:main}. Thus $\ell_N^{\circ}$ has order
-\[
-\Bigl(\frac{\log N}{N}\Bigr)^{2/(n+1)}.
-\]
-\end{proposition}
-
-\begin{proof}
-The projection of $\mu$ on a direction $u$ has density
-$(\omega_{n-1}/\omega_n)(1-t^2)^{(n-1)/2}$, which is even and unimodal. So among the
-windows $|t-u\cdot x|\le L$ with $x\in K$ and $L\le1$, the smallest mass is that of
-$[1-L,1]$, and
-\[
-\mu\bigl(\{y\in K:\ |u\cdot(y-x)|\le L\}\bigr)\ge
-\frac{\omega_{n-1}}{\omega_n}\int_0^Lh^{(n-1)/2}\,dh=c_n\,L^{(n+1)/2}.
-\]
-In Case 2 of the proof of Theorem~\ref{thm:main} use this in place of
-Lemma~\ref{lem:cone}, with $L=\min\{(\kappa-1)w/2,\,1\}$. For $w\ge\ell_N^{\circ}$ and $N$
-large it gives $\mu(S_{\kappa w})\ge32\,u_N$, which is \eqref{eq:mass-big}. The rest of
-that proof is unchanged, with $\widetilde R=1$ and $r_0=1$.
-\end{proof}
-
 \begin{remark}[Every $\kappa>1$]\label{rem:kappa}
 The condition $\kappa\ge4$ in Lemma~\ref{lem:1d} is used only in the case A2, where for
 general $\kappa>1$ one has $\sup_Iv\le e^{2/(\kappa-1)}v(p)$. So the lemma holds for every
@@ -796,11 +791,110 @@ $\kappa>1$ with $\sigma=\theta/2$, the same $\delta$, and another constant in $\
 
 \begin{remark}
 Proposition~\ref{prop:sliver} shows that the thickness hypothesis cannot be removed, even
-for the population measure. Propositions \ref{prop:optimal} and \ref{prop:ball} show that
-the smallest admissible scaling factor depends on the truncations: it is of order
-$(\log N/N)^{1/n}$ for all thick truncation sets with $n$ or more truncations, and of order $N^{-2/(n+1)}$ up to logarithms in a ball
-without any.
+for the population measure. Proposition~\ref{prop:optimal} and Theorem~\ref{thm:ball} show that the smallest
+admissible scaling factor depends on the truncations.
 \end{remark}
+
+\section{The truncated ball}\label{sec:ball}
+
+Write $G_k:=\{y\in B^n_1:\ y_i\le0,\ i\le k\}$.
+
+\begin{lemma}[Caps of the truncated ball]\label{lem:caps}
+Let $0\le k\le n-1$, put $\gamma:=1/(8n^2)$ and $a_n:=\gamma^{n-1}/4$. For every unit
+vector $u$ and every $h\in(0,1]$, with $M:=\max_{y\in G_k}u\cdot y$,
+\[
+\vol\{y\in G_k:\ u\cdot y\ge M-h\}\;\ge\;a_n\,h^{(n+1+k)/2}.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $P:=\{i\le k:\ u_i>0\}$, $m:=|P|$, and let $Q$ be the set of the other $n-m$ indices.
+It contains the indices $i>k$, and $Z':=Q\cap\{1,\dots,k\}$ collects the truncated
+coordinates with $u_i\le0$. On $G_k$ the terms $u_iy_i$ with $i\in P$ are at most $0$, so
+$M=|u_Q|$, and it is attained at $y_P=0$, $y_Q=v:=u_Q/|u_Q|$; note that $v_i\le0$ for
+$i\in Z'$. If $u_Q=0$, take $v:=e_n$. Choose $j\in Q$ with $|v_j|\ge n^{-1/2}$, and let
+$Z:=\{i\in Z':\ |v_i|<\frac1{2\sqrt n}\}$, so that $j\notin Z$.
+
+Consider the points $y$ with $y_i\in[-\gamma h,0]$ for $i\in P$ and $y_Q=(1-s)v+\tau$,
+where $s\in[h/4,h/2]$ and $\tau\in\R^Q$ is orthogonal to $v$ with
+\[
+\tau_i\in[-2\gamma\sqrt h,-\gamma\sqrt h]\ (i\in Z),\qquad
+\tau_i\in[-\gamma\sqrt h,\gamma\sqrt h]\ (i\in Q\setminus(Z\cup\{j\})),
+\]
+and $\tau_j$ is determined by $\tau\cdot v=0$. Writing $\tau'$ for the other coordinates of
+$\tau$, we have $|\tau_j|\le\sqrt n\,|\tau'|\le2\gamma n\sqrt h$ and
+$|\tau|^2\le4\gamma^2n^2h$.
+
+These points lie in $G_k$. First,
+$|y|^2\le n\gamma^2h^2+(1-s)^2+4\gamma^2n^2h\le1$, because
+$5\gamma^2n^2h\le h/4\le s\le 2s-s^2$. Next, $y_i\le0$ for $i\in P$; for $i\in Z$ we have
+$y_i=(1-s)v_i+\tau_i<0$; and for $i\in Z'\setminus Z$ we have $v_i\le-\frac1{2\sqrt n}$, so
+$y_i\le-\frac{1}{4\sqrt n}+2\gamma n\sqrt h\le0$. They lie in the cap:
+\[
+u\cdot y=\sum_{i\in P}u_iy_i+|u_Q|(1-s)\ge-m\gamma h+M-\frac h2\ge M-h .
+\]
+Finally, in the coordinates $y_P$, $s$, $\tau'$ the volume element is at least
+$dy_P\,ds\,d\tau'$, since $(s,\tau')\mapsto y_Q$ is affine with Jacobian $1/|v_j|\ge1$. So
+the volume of this set of points is at least
+\[
+(\gamma h)^m\cdot\frac h4\cdot(\gamma\sqrt h)^{n-m-1}\ge a_n\,h^{(n+1+m)/2}
+\ge a_n\,h^{(n+1+k)/2}. \qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ball}(i)]
+The region $G_k$ contains a ball of radius $r_0:=1/(1+\sqrt n)$, so
+Theorem~\ref{thm:main} and its proof apply with this $r_0$ and $D=2$. Only Case~2 of that
+proof uses the geometry of slabs through a sample point, and there we can do better. Let
+$x\in G_k$, let $u$ be a unit vector, and let $g(t)$ be the $(n-1)$-volume of
+$G_k\cap\{u\cdot y=t\}$ for $t$ in the range $[t_-,t_+]$ of $u\cdot y$ on $G_k$. By the
+Brunn--Minkowski inequality $g$ is quasi-concave, so the integral of $g$ over a window
+of fixed length inside $[t_-,t_+]$ is smallest when the window is at one of the two ends.
+An end window is a cap of $G_k$ in the direction $u$ or $-u$. Since $t_+-t_-\ge2r_0$,
+Lemma~\ref{lem:caps} gives, for $0<L\le r_0$,
+\[
+\vol\{y\in G_k:\ |u\cdot(y-x)|\le L\}\ge a_n\,L^{(n+1+k)/2}.
+\]
+Hence \eqref{eq:mass-big} holds for all $w\ge\ell$, where
+\[
+\ell:=\frac{2}{\kappa-1}\Bigl(\frac{32\,u_N}{\rho_{\min}a_n}\Bigr)^{2/(n+1+k)}
+\]
+and $N$ is large, and the rest of the proof is unchanged. Here $\ell$ is of order
+$\lambda_N$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ball}(ii)]
+Put $\chi:=(n-1-k)/(2(n+1+k))>0$. For a unit vector $p$ in the last $n-k$ coordinates let
+$u_p:=(1,\dots,1,p)/\sqrt{k+1}$, with $k$ ones; then $\max_{G_k}u_p\cdot y=1/\sqrt{k+1}$.
+Writing $y''$ for the last $n-k$ coordinates of $y$, the cap
+\[
+C_p(h):=\Bigl\{y\in G_k:\ \sum_{i\le k}|y_i|+1-p\cdot y''\le h\Bigr\}
+\]
+is the set where $u_p\cdot y\ge(1-h)/\sqrt{k+1}$. Its volume is at least a constant times
+$h^{(n+1+k)/2}$ by Lemma~\ref{lem:caps}. It is also at most a constant times that, because
+$y_i\in[-h,0]$ for $i\le k$ and $y''$ lies in the cap $p\cdot y''\ge1-h$ of $B^{n-k}_1$.
+The same cap gives $|y''-p|^2\le2h$. So if the points $p$ are more than $4\sqrt h$ apart,
+the sets $C_p(2h)$ are disjoint, and we can take $M$ such points with $M$ at least a
+constant times $h^{-(n-1-k)/2}$.
+
+Choose $h$ of order $\lambda_N$ so that $\mu(C_p(2h))\le\chi\log N/N$ for all $p$. Then
+$\mu(C_p(h))\ge c_1\log N/N$ for a constant $c_1>0$. Let $E_p$ be the event that
+$C_p(2h)$ holds exactly one sample point and that this point lies in $C_p(h)$, and let
+$Z$ count the events $E_p$ that occur. Then
+\[
+\PP(E_p)\ge c_1\log N\,\Bigl(1-\frac{\chi\log N}{N}\Bigr)^{N-1}\ge N^{-\chi+o(1)},
+\qquad M=N^{2\chi+o(1)},
+\]
+so $\E Z\to\infty$, and $\PP(E_p\cap E_{p'})\le(1+o(1))\PP(E_p)\PP(E_{p'})$ exactly as in
+the proof of Proposition~\ref{prop:optimal}. Hence $\PP(Z\ge1)\to1$.
+
+On $E_p$ let $x$ be the point in $C_p(h)$ and let $w\le\ell^-:=2h/(\kappa\sqrt{k+1})$. If
+$y\in G_k$ and $|u_p\cdot(y-x)|\le\kappa w/2$, then
+$u_p\cdot y\ge(1-2h)/\sqrt{k+1}$, so $y\in C_p(2h)$. Hence the truncated slabs of widths
+$w$ and $\kappa w$ about $x$ in the direction $u_p$ hold the sample point $x$ and no
+other. Their mass $1/N$ is smaller than $\min\{\delta,(1+\sigma)/N\}$ for large $N$, so
+the condition fails at the first grid scale of every scaling factor below $\ell^-$.
+\end{proof}
 
 \section{Stability of accuracy for i.i.d.\ data}\label{sec:corollary}
 
@@ -817,12 +911,14 @@ accuracy bound is for a given network is not examined here.
 \section*{Open problems}
 
 \begin{enumerate}
-\item \emph{Between no truncation and $n$ truncations.} For $1\le k\le n-1$, what is the
-smallest admissible scaling factor in a ball? A heuristic count at a point where the $k$
-faces meet the sphere suggests the order $(\log N/N)^{2/(n+1+k)}$. This agrees with
-Proposition~\ref{prop:ball} at $k=0$, and at $k=n-1$ it already equals the rate of
-Proposition~\ref{prop:optimal}. Neither bound is proved: Lemma~\ref{lem:cone} gives volume
-of order $L^n$ and does not use the curvature of $\partial K$.
+\item \emph{$n-1$ truncations.} For $n\ge2$, in the ball with $k=n-1$, is the logarithm in the upper
+bound $(\log N/N)^{1/n}$ of Theorem~\ref{thm:ball}(i) needed? The proof of
+Theorem~\ref{thm:ball}(ii) packs many disjoint caps along the sphere where all $k$
+boundaries meet the sphere, and for $k=n-1$ that sphere is two points.
+\item \emph{Other bodies.} Is the critical scale still $(\log N/N)^{2/(n+1+k)}$ for a
+strictly convex body cut by $k$ half-spaces in general position? Lemma~\ref{lem:caps}
+uses that the ball and the half-spaces are orthogonal, which lets the coordinates in $P$
+separate from the others.
 \item \emph{Gaussian data.} What is the smallest scaling factor for Gaussian samples? It
 is at least of order $(\log N)^{-1/2}$, because the two largest first coordinates are
 that far apart with probability bounded below. So no power of $N$ is possible, and the
@@ -861,7 +957,8 @@ This work is part of a broader research project on the use of AI in mathematical
 research. The author directed the work and is responsible for the content of the paper
 and for decisions concerning its dissemination. Anthropic Claude proved the theorem and wrote the text. Further Claude sessions
 checked the proofs and the account of earlier work and added
-Propositions~\ref{prop:optimal} and~\ref{prop:ball} and Remark~\ref{rem:kappa}. Checks
+Proposition~\ref{prop:optimal}, Remark~\ref{rem:kappa} and Theorem~\ref{thm:ball} with its
+proof. Checks
 by AI systems do not constitute external peer review.
 
 \section*{Table of symbols}
@@ -883,7 +980,9 @@ $\ell$, $\ell_N$ & scaling factor, and the one of Theorem~\ref{thm:main}\\
 $\omega_n$, $b_n$ & volume of the unit ball; constant of Lemma~\ref{lem:cone}\\
 $d_{n,k}$, $u_N$ & bound on the VC dimension; deviation level\\
 $\sigma_0$, $\delta_0$ & growth and cap for the population measure\\
-$\ell_N^-$, $\ell_N^{\circ}$, $c_n$ & scales and constant of Propositions~\ref{prop:optimal}, \ref{prop:ball}\\
+$\ell_N^-$, $\ell^-$ & scales below which the condition fails\\
+$G_k$, $\lambda_N$ & truncated ball and its critical scale (Theorem~\ref{thm:ball})\\
+$\gamma$, $a_n$ & constants of Lemma~\ref{lem:caps}\\
 \hline
 \end{tabular}
 \end{center}

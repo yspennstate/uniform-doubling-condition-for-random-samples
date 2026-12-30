@@ -7,18 +7,18 @@ Yitzchak Shmalo
 ## Abstract
 
 The uniform doubling condition, introduced by Shmalo as a property of a training set that
-yields stability of accuracy for deep neural networks with piecewise linear activation,
-asks that widening a truncated slab either multiply the number of data points in it or
-reach a fixed fraction of all of them. We prove that independent samples have this
-property with high probability. Let mu be a probability measure with density bounded above
-and below on a convex body K in R^n. For every family of truncation sets whose truncation
-regions contain a ball of radius r_0, and for all large N, a sample of size N from mu
-satisfies the condition with constants that do not depend on N, at all scales above a
-constant multiple of (log N / N)^(1/n), with probability at least 1 - 1/N. With n or more truncations and r_0 small, the rate cannot be improved for the family of all
-such truncation sets. For uniform data in a ball without truncation it
-improves to (log N / N)^(2/(n+1)). The proof uses a one-dimensional dichotomy for
-densities with a log-concave profile, the Brunn-Minkowski inequality, a cone volume
-estimate and Vapnik-Chervonenkis relative deviation bounds. The thickness assumption on
-the truncation regions cannot be dropped.
+yields stability of accuracy for deep neural networks with piecewise linear activation, asks
+that widening a truncated slab either multiply the number of data points in it or reach a
+fixed fraction of all of them. We prove that independent samples have this property with
+high probability. Let mu be a probability measure with density bounded above and below on a
+convex body in R^n. For all truncation sets whose regions contain a ball of fixed radius and
+all large N, with probability at least 1-1/N a sample of size N satisfies the condition with
+constants independent of N, at all scales above a multiple of (log N / N)^(1/n). With n or
+more truncations and a small radius the rate cannot be improved for the family of all such
+sets. For the unit ball cut by k <= n-2 orthogonal half-spaces through its centre we obtain
+the exact critical scale (log N / N)^(2/(n+1+k)), with matching bounds including the
+logarithm. The proof uses a one-dimensional dichotomy for log-concave profiles, the
+Brunn-Minkowski inequality, a lower bound for caps of the truncated ball and
+Vapnik-Chervonenkis deviation bounds.
 
 There is no code or data: the results are proved in the paper.
