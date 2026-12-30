@@ -15,10 +15,11 @@ convex body in R^n. For all truncation sets whose regions contain a ball of fixe
 all large N, with probability at least 1-1/N a sample of size N satisfies the condition with
 constants independent of N, at all scales above a multiple of (log N / N)^(1/n). With n or
 more truncations and a small radius the rate cannot be improved for the family of all such
-sets. For the unit ball cut by k <= n-2 orthogonal half-spaces through its centre we obtain
-the exact critical scale (log N / N)^(2/(n+1+k)), with matching bounds including the
-logarithm. The proof uses a one-dimensional dichotomy for log-concave profiles, the
-Brunn-Minkowski inequality, a lower bound for caps of the truncated ball and
-Vapnik-Chervonenkis deviation bounds.
+sets. For a convex body with
+C^2 boundary cut by k <= n-2 half-spaces in general position we obtain the exact critical
+scale (log N / N)^(2/(n+1+k)), with matching bounds including the logarithm, under a
+curvature condition that is automatic when k = 0. The proof uses a one-dimensional dichotomy
+for log-concave profiles, the Brunn-Minkowski inequality, a lower bound for the caps of a
+truncated body and Vapnik-Chervonenkis deviation bounds.
 
 There is no code or data: the results are proved in the paper.
