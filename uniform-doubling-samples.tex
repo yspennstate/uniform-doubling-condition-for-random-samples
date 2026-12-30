@@ -1,0 +1,948 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\emp}{\bar\mu_N}
+\newcommand{\Sl}{S}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\diam}{\operatorname{diam}}
+
+\title{The uniform doubling condition holds with high probability\\for independent samples}
+\author{Yitzchak Shmalo\\
+\small Einstein Institute of Mathematics, The Hebrew University of Jerusalem, Jerusalem, Israel}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The uniform doubling condition, introduced by Shmalo as a property of a training set
+that yields stability of accuracy for deep neural networks with piecewise linear
+activation, asks that widening a truncated slab either multiply the number of data
+points in it or reach a fixed fraction of all of them. We prove that independent
+samples have this property with high probability. Let $\mu$ be a probability measure
+with density bounded above and below on a convex body $K\subset\R^n$. For every family
+of truncation sets whose truncation regions contain a ball of radius $r_0$, and for all
+large $N$, a sample of size $N$ from $\mu$ satisfies the condition with constants that do
+not depend on $N$, at all scales above a constant multiple of $(\log N/N)^{1/n}$, with
+probability at least $1-1/N$. With $n$ or more truncations and $r_0$ small, the rate cannot be improved for the family of all such truncation sets. For uniform data in a ball without truncation it improves to
+$(\log N/N)^{2/(n+1)}$. The proof uses a one-dimensional dichotomy for densities with a
+log-concave profile, the Brunn--Minkowski inequality, a cone volume estimate and
+Vapnik--Chervonenkis relative deviation bounds. The thickness assumption on the
+truncation regions cannot be dropped.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+A basic phenomenon in the training of deep neural networks (DNNs) with cross-entropy
+loss is that the loss may decrease while classification accuracy deteriorates.
+Berlyand, Jabin and Safsten \cite{BJS} identified a geometric condition on the
+training data, a \emph{doubling condition} on slabs in $\R^n$, which rules this
+out: if the data satisfies the doubling condition, then a DNN with absolute-value
+activation that achieves sufficiently high accuracy at some training time keeps high
+accuracy for all later times.  In \cite{ShmaloUDC} the condition was made
+\emph{uniform}: the constants were made independent of the choice of slabs, the class
+of activations was broadened to piecewise linear activations such as Leaky ReLU, and
+the stability theorems were proved under this uniform condition.  The condition reads
+as follows (Definitions \ref{def:slab}--\ref{def:udc} below): for every slab
+$S$ (the region between two parallel hyperplanes, truncated by $k$ half-spaces
+taken from a family $\mathcal L$) and for every width $w=\ell\kappa^i<\beta$ on the
+geometric grid, the empirical mass of the widened slab $S_{\kappa w}$ must be at
+least $\min\{\delta,\,(1+\sigma)\,\bar\mu(S_w)\}$.  Informally: no slab can trap a
+small, isolated cluster of data; mass near a candidate decision boundary must keep
+growing as the boundary is thickened, until a definite amount $\delta$ of data has
+been captured.
+
+The stability theorems of \cite{BJS,ShmaloUDC} are conditional on this property of
+the data, and \cite{ShmaloUDC} remarks that a full numerical verification is probably out of
+reach even in small dimensions, and checks a simplified version instead.  This
+leaves the basic question:
+
+\begin{quote}
+\emph{Which training sets actually satisfy the uniform doubling condition?}
+\end{quote}
+
+This paper answers the question for independent
+samples from a distribution with density bounded above and below on a convex body.
+We prove that such data satisfies the uniform doubling condition with high
+probability, with constants independent of the sample size and with a scaling factor $\ell$ that
+decreases at an explicit rate.  Thus the doubling hypothesis of the stability
+theorems of \cite{BJS,ShmaloUDC} holds with high probability for such data.
+
+\subsection*{Main result}
+
+Throughout, $K\subset\R^n$ is a convex body (compact, convex, nonempty interior),
+$D:=\diam K$, and $\mu$ is a probability measure of the form
+$d\mu=\rho\,dx$ on $K$ with
+\begin{equation}\label{eq:density}
+0<\rho_{\min}\le\rho(x)\le\rho_{\max}<\infty\quad(x\in K),
+\qquad
+\widetilde R:=\rho_{\max}/\rho_{\min}.
+\end{equation}
+The training set is $T=\{X_1,\dots,X_N\}$ with $X_i$ i.i.d.\ $\sim\mu$, and
+$\emp:=\frac1N\sum_{i=1}^N\delta_{X_i}$ denotes the empirical measure, which is the
+measure $\bar\mu$ of \cite{ShmaloUDC} normalized by $N$.
+
+\begin{theorem}[Main theorem]\label{thm:main}
+Let $\mu$ satisfy \eqref{eq:density}, let $k\in\mathbb N$, and let $r_0\in(0,D]$.
+Set
+\[
+\kappa:=1+150\,\widetilde R,
+\qquad
+\sigma:=1,
+\qquad
+\delta:=\frac{3\,\rho_{\min}\,\omega_n r_0^{\,n}}{32\,\widetilde R},
+\qquad
+\beta:=D,
+\]
+where $\omega_n=\vol(B^n_1)$.  There are constants $C_0=C_0(n,k)$ and
+$N_0=N_0(n,k,\widetilde R,r_0/D,\rho_{\min}r_0^n)$ such that for all $N\ge N_0$ the
+following holds with probability at least $1-\frac1N$.  For \emph{every} family
+$\mathcal L$ of truncation sets of size $k$ all of whose truncation regions
+$G=H\cap K$ (Section~\ref{sec:prelim}) are either empty or contain a ball of radius
+$r_0$, the training set $T$ satisfies the uniform doubling condition of
+\cite[Definition 3.3]{ShmaloUDC} with doubling constant $\kappa$, mass cap $\delta$,
+growth constant $\sigma$, scale parameter $\beta$, and global scaling factor
+\[
+\ell_N:=\Bigl(C_0\,\frac{\widetilde R}{\rho_{\min}}\Bigl(\frac{D}{r_0}\Bigr)^{n-1}
+\frac{\log N}{N}\Bigr)^{1/n}.
+\]
+That is, for every truncated slab $S$ generated by a truncation set in $\mathcal L$
+and every $i\in\mathbb N_0$ with $\ell_N\kappa^i<\beta$,
+\[
+\emp\bigl(S_{\ell_N\kappa^{i+1}}\bigr)\;\ge\;
+\min\bigl\{\delta,\;(1+\sigma)\,\emp\bigl(S_{\ell_N\kappa^{i}}\bigr)\bigr\}.
+\]
+\end{theorem}
+
+In words: once the sample is large, no truncated slab of width at least $\ell_N$ holds
+an isolated cluster of data, because widening it by the factor $\kappa$ at least doubles
+its share of the sample until that share reaches $\delta$.
+
+Two features deserve emphasis. First, the constants $(\kappa,\delta,\sigma,\beta)$
+do not depend on $N$: as the sample grows, the condition holds at finer and finer
+scales ($\ell_N\to0$) with the \emph{same} doubling geometry, which is the regime
+needed by the stability theorems.  Second, the family $\mathcal L$ may be infinite: the theorem is uniform over \emph{all} truncation sets with $r_0$-thick regions, so the same high-probability event serves every admissible network
+simultaneously; in particular the truncation set of the DNN may move during training.
+
+The thickness hypothesis cannot be dropped and the scaling factor cannot be
+arbitrarily small, as the following examples (Section~\ref{sec:sharp}) show.
+Proposition~\ref{prop:optimal} shows more: with $k\ge n$ truncations the rate
+$(\log N/N)^{1/n}$ of Theorem~\ref{thm:main} cannot be improved.
+
+\begin{example}[Thickness is necessary]\label{ex:sliver-intro}
+For $n\ge2$, $K=[0,1]^n$ and the (population) measure $\mu=\mathrm{Leb}$, the truncation
+region $H=\{x:x_2\le\varepsilon'\}$ produces, for the slab direction $e_2$, a
+truncated slab whose mass saturates at $\varepsilon'$: for every
+$\delta>\varepsilon'$ and every $\sigma,\ell>0$ the doubling condition fails at all
+grid scales in $[\varepsilon',\beta)$.  Hence no choice of constants works uniformly
+over all truncation sets, and a lower bound on the truncation-region thickness (or on
+their masses) cannot be dispensed with.
+\end{example}
+
+\begin{example}[The scaling factor cannot be too small]\label{ex:gap-intro}
+For $K$ the Euclidean unit ball and $\mu$ uniform, with probability bounded below by
+an absolute constant the sample contains a directional extreme point separated, in
+that direction, from the rest of the sample by a gap of order $N^{-2/(n+1)}$.  A slab
+of width below that gap captures this single point at all scales until the gap is
+crossed, so the uniform doubling condition with $\sigma\le1$, $\delta\ge2/N$ forces
+$\ell\ge c\,N^{-2/(n+1)}$.  Thus the finest scale at which the condition can hold is in general bounded below by
+a power of $N$. In the ball without truncation this power is the right one up to
+logarithms (Proposition~\ref{prop:ball}).
+\end{example}
+
+\subsection*{Method}
+
+The proof has three independent ingredients.
+
+\emph{(1) A one-dimensional dichotomy} (Lemma~\ref{lem:1d}): if $\nu$ is a finite
+measure on $\R$ whose density is a log-concave function times a factor bounded
+between $\rho_{\min}$ and $\rho_{\max}$, then for every center $c$ and width $w$,
+widening the window $I_w(c)$ by the factor $\kappa\ge4$ either multiplies its mass by
+$1+\frac{\kappa-1}{15\widetilde R}$ or the widened window already carries the mass
+$\frac{3}{16\widetilde R}\nu(\R)$.  The proof is elementary; the
+log-concavity enters through a quantitative ``no thin tails'' estimate.
+
+\emph{(2) Geometry of truncated slabs.}  By Brunn--Minkowski, the slice profile of a
+truncation region $G=H\cap K$ in any direction is log-concave, so ingredient (1)
+applies to the projected measure and yields the doubling dichotomy for the
+\emph{population} measure $\mu$, with the cap $\delta$ made uniform by the
+$r_0$-thickness of $G$.  A cone-volume estimate (Lemma~\ref{lem:cone}) shows that any
+truncated slab containing at least one sample point has, after widening, population
+mass at least $c\,w^n$, which is the key to controlling scales where concentration fails.
+
+\emph{(3) VC relative deviations.}  Truncated slabs are intersections of $k+2$
+half-spaces, a class of VC dimension $O(nk\log k)$; the
+Vapnik--Chervonenkis relative deviation bounds transfer the population dichotomy to
+the empirical measure uniformly over all slabs and all grid scales at once, above the
+scale $\ell_N$.  Below mass $\asymp\log N/N$ concentration is impossible, and it is
+exactly here that the cone estimate and the choice of $\kappa$ absorb the
+fluctuations: the population growth factor $1+\sigma_0=11$ beats the worst sampling
+distortion, yielding the clean empirical constants $\sigma=1$ and an
+$N$-independent mass cap $\delta$.
+
+\subsection*{Relation to prior work}
+
+The doubling condition originates in \cite{BJS}.  Theorem 3.5 there (numbering of
+the arXiv version) verifies a no-small-clusters condition of this kind, truncations
+included, for the measure itself, taken to be the surface measure on a manifold
+without flat parts, at all widths below a threshold that may depend on the slab.  The
+stability theorems of \cite{ShmaloUDC} require the condition on the sample, with one
+set of constants for all truncated slabs; this is what is proved here.  The empirical-process tools are classical
+\cite{VC71,Vapnik,BEHW,AnthonyBartlett}; the geometric ingredient we need from convex
+geometry is the Brunn--Minkowski inequality in its slice form
+\cite{Gardner}.  For the role of the condition in the stability of accuracy, and for
+the numerical surrogate it replaces, see \cite[Sections 3--5]{ShmaloUDC} and
+\cite{BJS2}.
+
+\subsection*{Organization}
+Section~\ref{sec:prelim} recalls the definitions and the VC tools.
+Section~\ref{sec:1d} proves the one-dimensional dichotomy.
+Section~\ref{sec:population} proves the population doubling property.
+Section~\ref{sec:empirical} proves Theorem~\ref{thm:main}.
+Section~\ref{sec:sharp} contains the examples of sharpness and the matching bounds, and
+Section~\ref{sec:corollary} states the corollary for stability of accuracy. The
+symbols are listed in the table before the references.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{Slabs, truncated slabs, and the uniform doubling condition}
+
+We follow \cite[Section 3]{ShmaloUDC}.
+
+\begin{definition}[Slab]\label{def:slab}
+For a unit vector $u\in\R^n$, a center $s\in\R^n$ and a width $w>0$, the slab is
+\[
+S'_w(u,s):=\Bigl\{x\in\R^n:\ |(x-s)\cdot u|\le\frac w2\Bigr\}.
+\]
+\end{definition}
+
+\begin{definition}[Truncated slab]\label{def:tslab}
+Given additionally vectors $v_1,\dots,v_k\in\R^n$ and $t_1,\dots,t_k\in\R$, the
+truncated slab is
+\[
+S_w=S_w(u,s,v_1,t_1,\dots,v_k,t_k):=S'_w(u,s)\cap H,
+\qquad
+H:=\{x:\ v_i\cdot x\le t_i,\ i=1,\dots,k\}.
+\]
+The half-space collection $h=\{(v_i,t_i)\}_{i\le k}$ is the \emph{truncation set};
+a family of truncation sets of size $k$ is denoted $\mathcal L$.  We call
+$G:=H\cap K$ the \emph{truncation region} of $h$ (relative to the data support $K$).
+The width parameter $w$ scales the slab only; the truncation $H$ is fixed.
+\end{definition}
+
+\begin{definition}[{Uniform doubling condition, \cite[Definition 3.3]{ShmaloUDC}}]\label{def:udc}
+Let $T\subset\R^n$ be a finite set with empirical measure $\emp$, and let
+$\mathcal L$ be a family of truncation sets of size $k$.  The \emph{uniform doubling
+condition} holds on $T$ with constants $\kappa>1$, $\delta,\sigma,\beta,\ell>0$ if
+for every truncated slab $S$ generated by a truncation set $h\in\mathcal L$ and every
+$i\in\mathbb N_0$ with $\ell\kappa^i<\beta$,
+\[
+\emp\bigl(S_{\ell\kappa^{i+1}}\bigr)\;\ge\;
+\min\bigl\{\delta,\ (1+\sigma)\,\emp\bigl(S_{\ell\kappa^{i}}\bigr)\bigr\}.
+\]
+\end{definition}
+
+In \cite{ShmaloUDC} the scaling factor may be chosen per slab; we prove the stronger
+\emph{global} form, where the single scaling factor $\ell=\ell_N$ serves all slabs.
+
+\subsection{VC tools}
+
+For a class $\mathcal C$ of measurable subsets of $\R^n$, $\mathrm{vc}(\mathcal C)$
+denotes its VC dimension.  Truncated slabs with $k$ truncations are intersections of
+$k+2$ half-spaces:
+\[
+\mathcal C_{n,k}:=\Bigl\{\,\bigcap_{j=1}^{k+2}\{x:\ a_j\cdot x\le b_j\}\ :\
+a_j\in\R^n,\ b_j\in\R\Bigr\}\supseteq\{\text{all truncated slabs}\}.
+\]
+
+\begin{lemma}[{\cite{BEHW}}]\label{lem:vc}
+$\mathrm{vc}(\mathcal C_{n,k})\le 2(n+1)(k+2)\log_2\bigl(3(k+2)\bigr)=:d_{n,k}$.
+\end{lemma}
+
+\begin{lemma}[Relative uniform deviations; \cite{VC74,Vapnik,AnthonyBartlett}]\label{lem:relvc}
+Let $\mathcal C$ be a class of measurable sets with $\mathrm{vc}(\mathcal C)=d\ge1$,
+let $X_1,\dots,X_N$ be i.i.d.\ $\sim\mu$ with empirical measure $\emp$, and let
+$\varepsilon\in(0,1)$.  Set
+\[
+u_N(\varepsilon):=\frac{4}{N}\Bigl(d\log\frac{2eN}{d}+\log\frac{8}{\varepsilon}\Bigr).
+\]
+Then with probability at least $1-\varepsilon$, simultaneously for all
+$C\in\mathcal C$,
+\begin{equation}\label{eq:relvc}
+\mu(C)-\emp(C)\;\le\;\sqrt{\mu(C)\,u_N(\varepsilon)},
+\qquad
+\emp(C)-\mu(C)\;\le\;\sqrt{\emp(C)\,u_N(\varepsilon)} .
+\end{equation}
+\end{lemma}
+
+\begin{proof}[Source]
+These are the classical Vapnik--Chervonenkis relative deviation inequalities: each
+one-sided supremum
+$\sup_{C}\bigl(\mu(C)-\emp(C)\bigr)/\sqrt{\mu(C)}$ and
+$\sup_{C}\bigl(\emp(C)-\mu(C)\bigr)/\sqrt{\emp(C)}$ exceeds $t$ with probability at
+most $4\,\Pi_{\mathcal C}(2N)\,e^{-Nt^2/4}$, where
+$\Pi_{\mathcal C}(2N)\le(2eN/d)^d$ by Sauer's lemma; see
+\cite{Vapnik,AnthonyBartlett} and the survey
+discussion in \cite{BBL}.  Solving
+$4(2eN/d)^de^{-Nt^2/4}\le\varepsilon/2$ for $t^2$ and taking a union over the two
+one-sided statements gives \eqref{eq:relvc} with the stated $u_N(\varepsilon)$.
+\end{proof}
+
+We record the two consequences used below.  On the event \eqref{eq:relvc}, for every
+$C\in\mathcal C$ and every $\tau\ge u_N(\varepsilon)$:
+\begin{align}
+\mu(C)\ge16\tau
+&\;\Longrightarrow\;
+\emp(C)\ge\mu(C)-\sqrt{\mu(C)\,\tau}\ge\tfrac34\,\mu(C);
+\label{eq:lower}\\
+\emp(C)\ge4\tau
+&\;\Longrightarrow\;
+\mu(C)\ge\emp(C)-\sqrt{\emp(C)\,\tau}\ge\tfrac12\,\emp(C).
+\label{eq:upper}
+\end{align}
+Indeed, in \eqref{eq:lower} $\sqrt{\mu\tau}\le\mu/4$; in \eqref{eq:upper}
+$\sqrt{\emp\tau}\le\emp/2$.
+
+\section{A one-dimensional dichotomy for log-concave profiles}\label{sec:1d}
+
+For $c\in\R$ and $w>0$ write $I_w(c):=[c-\frac w2,\,c+\frac w2]$.
+
+\begin{lemma}[Dichotomy]\label{lem:1d}
+Let $\nu$ be a finite measure on $\R$ with density $g=\tilde\rho\,v$, where
+$v:\R\to[0,\infty)$ is log-concave and integrable and
+$\rho_{\min}\le\tilde\rho\le\rho_{\max}$ on $\{v>0\}$, with
+$\widetilde R=\rho_{\max}/\rho_{\min}$.  Let $\kappa\ge4$.  Then for every $c\in\R$
+and $w>0$,
+\[
+\nu\bigl(I_{\kappa w}(c)\bigr)\;\ge\;
+\min\Bigl\{\frac{3}{16\widetilde R}\,\nu(\R),\
+\Bigl(1+\frac{\kappa-1}{15\widetilde R}\Bigr)\,\nu\bigl(I_w(c)\bigr)\Bigr\}.
+\]
+\end{lemma}
+
+\begin{proof}
+Write $I=I_w(c)$, $\sigma_0=\frac{\kappa-1}{15\widetilde R}$.  We may assume
+$\nu(I)>0$ and
+\begin{equation}\label{eq:smallwindow}
+\nu(I)<\frac{3}{16\widetilde R}\,\nu(\R),
+\end{equation}
+since otherwise $\nu(I_{\kappa w})\ge\nu(I)$ finishes the proof.  By
+\eqref{eq:smallwindow} the complement of $I$ carries at least
+$\bigl(1-\frac{3}{16}\bigr)\nu(\R)=\frac{13}{16}\nu(\R)$, so one of the two tails
+carries at least $\frac{13}{32}\nu(\R)\ge\frac38\nu(\R)$.  All hypotheses are
+invariant under reflection about $c$, so we may assume it is the right tail:
+\begin{equation}\label{eq:Mplus}
+M_+:=\nu\bigl(\bigl(c+\tfrac w2,\,\infty\bigr)\bigr)\;\ge\;\tfrac38\,\nu(\R)>0 .
+\end{equation}
+Put $p:=c+\frac w2$, $q:=c+\frac{\kappa w}2$, $E:=(p,q]$, and
+$\Lambda:=q-p=\frac{(\kappa-1)w}2\ge\frac{3w}2$.  Since $\nu(I)>0$ and $M_+>0$, the
+support interval of $v$ meets both $I$ and $(p,\infty)$; as it is an interval,
+$v(p)>0$.  Let $\varphi:=-\log v$, a convex function on the support, and let
+$m^*$ be a maximizer of $v$ (which exists: $v$ is log-concave, integrable, and not
+a.e.\ zero; on the closure of its support $v$ is unimodal).  We will use twice the
+following consequence of convexity: for $t_1<t_2<t_3$ in the support,
+\begin{equation}\label{eq:slopes}
+\frac{\varphi(t_2)-\varphi(t_1)}{t_2-t_1}\;\le\;
+\frac{\varphi(t_3)-\varphi(t_2)}{t_3-t_2}.
+\end{equation}
+
+\medskip\noindent\emph{Case A: $m^*\le p$.}  Then $v$ is nonincreasing on
+$[p,\infty)$.
+
+\emph{A1: $v(q)\le v(p)/e$.}  Then $\varphi(q)-\varphi(p)\ge1$, so by
+\eqref{eq:slopes} (with $t_1=p,t_2=q,t_3=t$), for every $t\ge q$ in the support,
+$\varphi(t)\ge\varphi(q)+\frac{t-q}{\Lambda}$, i.e.\
+$v(t)\le v(q)e^{-(t-q)/\Lambda}$.  Hence
+\[
+\int_q^\infty v\;\le\;\Lambda\,v(q)\;\le\;\int_p^q v,
+\]
+the last step because $v\ge v(q)$ on $[p,q]$.  Therefore
+\[
+M_+\;\le\;\rho_{\max}\Bigl(\int_p^qv+\int_q^\infty v\Bigr)
+\;\le\;2\rho_{\max}\int_p^qv
+\;\le\;2\widetilde R\,\nu(E),
+\]
+so by \eqref{eq:Mplus},
+$\nu(I_{\kappa w})\ge\nu(E)\ge\frac{M_+}{2\widetilde R}\ge\frac{3}{16\widetilde R}\nu(\R)$:
+the first branch of the dichotomy holds.
+
+\emph{A2: $v(q)>v(p)/e$.}  Then $\varphi(q)-\varphi(p)<1$, so the slope of
+$\varphi$ on $[p,q]$ is less than $1/\Lambda$; by \eqref{eq:slopes} (with
+$t_2=p$, $t_3=q$ and $t_1=t$), every $t\le p$ in the support satisfies
+$\varphi(p)-\varphi(t)\le\frac{p-t}{\Lambda}$, i.e.\
+$v(t)\le v(p)\,e^{(p-t)/\Lambda}$.  For $t\in I$ we have $p-t\le w$ and
+$w/\Lambda\le\frac2{\kappa-1}\le\frac23$, so
+$\sup_Iv\le e^{2/3}v(p)$ and
+\[
+\nu(I)\;\le\;\rho_{\max}\,w\,e^{2/3}\,v(p).
+\]
+On the other hand $v\ge v(q)>v(p)/e$ on $E$, so
+$\nu(E)\ge\rho_{\min}\Lambda\,v(p)/e$.  Hence
+\[
+\frac{\nu(E)}{\nu(I)}\;\ge\;\frac{\Lambda}{w}\cdot\frac{1}{\widetilde R\,e^{5/3}}
+\;=\;\frac{\kappa-1}{2e^{5/3}\widetilde R}\;\ge\;\frac{\kappa-1}{11\widetilde R}
+\;\ge\;\sigma_0,
+\]
+and $\nu(I_{\kappa w})\ge\nu(I)+\nu(E)\ge(1+\sigma_0)\nu(I)$: the second branch.
+
+\medskip\noindent\emph{Case B: $m^*>p$.}  Then $v$ is nondecreasing on
+$(-\infty,m^*]$; in particular $v\le v(p)$ on $I$, so
+\begin{equation}\label{eq:IwB}
+\nu(I)\;\le\;\rho_{\max}\,w\,v(p).
+\end{equation}
+
+\emph{B1: $m^*\ge q$.}  Then $v\ge v(p)$ on $E$, so
+$\nu(E)\ge\rho_{\min}\Lambda v(p)$ and, by \eqref{eq:IwB},
+$\nu(E)/\nu(I)\ge\frac{\kappa-1}{2\widetilde R}\ge\sigma_0$: second branch.
+
+\emph{B2: $p<m^*<q$.}  Let $\lambda_1:=m^*-p$ and $\lambda_2:=q-m^*$, so
+$\lambda_1+\lambda_2=\Lambda$.
+
+If $\lambda_1\ge\Lambda/2$: on $[p,m^*]$ we have $v\ge v(p)$, so
+$\nu(E)\ge\rho_{\min}\lambda_1v(p)\ge\rho_{\min}\frac\Lambda2v(p)$, and by
+\eqref{eq:IwB}, $\nu(E)/\nu(I)\ge\frac{\kappa-1}{4\widetilde R}\ge\sigma_0$:
+second branch.
+
+If $\lambda_2\ge\Lambda/2$, consider the drop of $v$ over $[m^*,q]$, where $v$ is
+nonincreasing.
+
+\quad If $v(q)\le v(m^*)/e$: as in A1 (with $[m^*,q]$ in place of $[p,q]$),
+$\int_q^\infty v\le\lambda_2v(q)\le\int_{m^*}^qv$, hence
+\[
+M_+\;\le\;\rho_{\max}\Bigl(\int_p^qv+\int_q^\infty v\Bigr)
+\;\le\;2\rho_{\max}\int_p^qv\;\le\;2\widetilde R\,\nu(E),
+\]
+and as in A1 the first branch holds.
+
+\quad If $v(q)>v(m^*)/e$: then on $[m^*,q]$, $v\ge v(q)>v(m^*)/e\ge v(p)/e$, so
+$\nu(E)\ge\rho_{\min}\lambda_2v(p)/e\ge\rho_{\min}\frac{\Lambda}{2e}v(p)$, and by
+\eqref{eq:IwB}, $\nu(E)/\nu(I)\ge\frac{\kappa-1}{4e\widetilde R}
+\ge\frac{\kappa-1}{11\widetilde R}\ge\sigma_0$: second branch.
+
+\medskip
+All cases yield one of the two branches, completing the proof.
+\end{proof}
+
+\section{Population doubling for truncated slabs}\label{sec:population}
+
+\begin{proposition}[Population dichotomy]\label{prop:population}
+Let $\mu$ satisfy \eqref{eq:density}, let $\kappa\ge4$, and let $S_w$ be a truncated
+slab (direction $u$, center $s$, truncation $H$) whose truncation region $G=H\cap K$
+contains a ball of radius $r_0$.  Then for every $w>0$,
+\[
+\mu(S_{\kappa w})\;\ge\;\min\Bigl\{\delta_0,\
+\Bigl(1+\frac{\kappa-1}{15\widetilde R}\Bigr)\mu(S_w)\Bigr\},
+\qquad
+\delta_0:=\frac{3\,\rho_{\min}\,\omega_nr_0^{\,n}}{16\,\widetilde R}.
+\]
+\end{proposition}
+
+\begin{proof}
+Let $\nu$ be the push-forward of $\mu|_G$ under $x\mapsto x\cdot u$; then
+$\mu(S_w)=\nu\bigl(I_w(c)\bigr)$ with $c=s\cdot u$, for every $w$.  The measure
+$\nu$ has density
+\[
+g(t)=\int_{G\cap\{x\cdot u=t\}}\rho\,d\mathcal H^{n-1}
+\;\in\;\bigl[\rho_{\min}v(t),\ \rho_{\max}v(t)\bigr],
+\qquad
+v(t):=\vol_{n-1}\bigl(G\cap\{x\cdot u=t\}\bigr).
+\]
+$G$ is a convex body, so by the Brunn--Minkowski inequality
+\cite[Section 5]{Gardner} the function $v^{1/(n-1)}$ is concave on the interval
+$\{v>0\}$ when $n\ge2$; hence $v$ is log-concave (for $n=1$, $v$ is the indicator of
+an interval, also log-concave).  Writing $g=\tilde\rho v$ with
+$\tilde\rho:=g/v\in[\rho_{\min},\rho_{\max}]$ on $\{v>0\}$,
+Lemma~\ref{lem:1d} applies and gives
+\[
+\mu(S_{\kappa w})\ge\min\Bigl\{\frac{3}{16\widetilde R}\,\mu(G),\
+(1+\sigma_0)\,\mu(S_w)\Bigr\},
+\]
+and $\mu(G)\ge\rho_{\min}\vol\bigl(B(z,r_0)\bigr)=\rho_{\min}\omega_nr_0^n$ by the
+thickness hypothesis.
+\end{proof}
+
+\begin{lemma}[Cone volume]\label{lem:cone}
+Let $G\subseteq K$ be convex with $B(z,r_0)\subseteq G$, let $x\in G$, let $u$ be a
+unit vector and $L>0$.  Then
+\[
+\vol\Bigl(G\cap\bigl\{y:\ |(y-x)\cdot u|\le L\bigr\}\Bigr)
+\;\ge\;
+b_n\Bigl(\frac{r_0}{D}\Bigr)^{n-1}\min(L,\,2r_0)^n,
+\qquad
+b_n:=\frac{\min\{\omega_n,\,\omega_{n-1}/n\}}{4^{\,n}},
+\]
+where $D=\diam K$ and, for $n=1$, the right-hand side is read as
+$\tfrac12\min(L,2r_0)$.
+\end{lemma}
+
+\begin{proof}
+For $n=1$: $G$ is an interval containing $x$ and an interval of length $2r_0$; the
+segment from $x$ towards $z$ of length $\min(L,r_0)\ge\frac12\min(L,2r_0)$ lies in
+$G\cap\{|y-x|\le L\}$.
+
+Let $n\ge2$ and $\zeta:=|z-x|\le D$.
+
+\emph{Case $\zeta\le L/2$.}  Every $y\in B(z,L/2)$ satisfies
+$|(y-x)\cdot u|\le|y-z|+\zeta\le L$, so the slab contains $B(z,L/2)$ and
+\[
+\vol\bigl(G\cap\text{slab}\bigr)\ge\vol\bigl(B(z,\min(r_0,L/2))\bigr)
+=\omega_n\min(r_0,L/2)^n\ge\omega_n4^{-n}\min(L,2r_0)^n,
+\]
+using $\min(r_0,L/2)\ge\frac14\min(L,2r_0)$ (check both cases $L\le2r_0$, $L>2r_0$).
+
+\emph{Case $\zeta>L/2$.}  The convex hull $C$ of $\{x\}\cup B(z,r_0)$ lies in $G$ and
+contains all points $x+s\hat a+e$ with $\hat a=(z-x)/\zeta$, $0\le s\le\zeta$,
+$e$ orthogonal to $\hat a$ and $|e|\le s\,r_0/\zeta$ (take $t=s/\zeta$ in $x+t(z-x)+tr_0b$, $|b|\le1$).  For
+$0\le s\le L/2$ and $|e|\le s\,\min(1,r_0/\zeta)$ we get
+$|(x+s\hat a+e-x)\cdot u|\le s+|e|\le2s\le L$, so this truncated cone lies in
+$G\cap\text{slab}$ and
+\[
+\vol\ge\int_0^{L/2}\omega_{n-1}\bigl(s\,\min(1,r_0/\zeta)\bigr)^{n-1}ds
+=\frac{\omega_{n-1}}{n}\,\min\Bigl(1,\frac{r_0}{\zeta}\Bigr)^{n-1}
+\Bigl(\frac L2\Bigr)^n
+\ge\frac{\omega_{n-1}}{n}\Bigl(\frac{r_0}{D}\Bigr)^{n-1}\Bigl(\frac L2\Bigr)^n,
+\]
+and $\bigl(\frac L2\bigr)^n\ge4^{-n}\min(L,2r_0)^n$ again in both cases
+($L\le2r_0$: $(L/2)^n=2^{-n}\min^n$; $L>2r_0$: $(L/2)^n\ge r_0^n=2^{-n}\min^n$).
+\end{proof}
+
+\section{Proof of the main theorem}\label{sec:empirical}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Set $d:=d_{n,k}$ (Lemma~\ref{lem:vc}), $\varepsilon:=1/N$, and
+\[
+u_N:=\frac4N\Bigl(d\log\frac{2eN}{d}+\log(8N)\Bigr),
+\qquad
+c_*:=\rho_{\min}\,b_n\Bigl(\frac{r_0}{D}\Bigr)^{n-1},
+\]
+with $b_n$ from Lemma~\ref{lem:cone}.  Let $\mathcal E$ be the event of
+Lemma~\ref{lem:relvc} for the class $\mathcal C_{n,k}$, so
+$\PP(\mathcal E)\ge1-\frac1N$, and \eqref{eq:lower}--\eqref{eq:upper} hold on
+$\mathcal E$ with $\tau=u_N$ for every truncated slab simultaneously; note that
+$\mathcal E$ does not depend on the family $\mathcal L$.  Define
+\[
+\ell_N:=\frac{2}{\kappa-1}\Bigl(\frac{32\,u_N}{c_*}\Bigr)^{1/n},
+\]
+which is bounded by the expression in the statement of the theorem for a suitable
+$C_0(n,k)$, and let $N_0$ be the least integer such that every $N\ge N_0$ satisfies
+\[
+32u_N\le\min\bigl\{c_*(2r_0)^n,\ 2\delta_0\bigr\}
+\qquad\text{and}\qquad\ell_N<\beta,
+\]
+with $\delta_0$ from Proposition~\ref{prop:population}; thus $N_0$ depends only on
+$(n,k,\widetilde R,r_0/D,\rho_{\min}r_0^n)$.
+
+Work on $\mathcal E$ and let $N\ge N_0$.  Fix a truncated slab $S$ generated by a
+truncation set in $\mathcal L$, with truncation region $G$, and fix any scale
+$w\in[\ell_N,\beta)$; this covers in particular every grid scale
+$\ell\kappa^i<\beta$ for every $\ell\ge\ell_N$, so the theorem follows for the
+scaling factor in the statement, which dominates $\ell_N$ as defined here.  We must
+show
+\begin{equation}\label{eq:goal}
+\emp(S_{\kappa w})\;\ge\;\min\bigl\{\delta,\ 2\,\emp(S_w)\bigr\},
+\qquad
+\delta=\tfrac12\delta_0 .
+\end{equation}
+
+\emph{Case 1: $\emp(S_w)=0$.}  Then the right-hand side of \eqref{eq:goal} is $0$
+and there is nothing to prove.
+
+\emph{Case 2: $\emp(S_w)>0$.}  Then there is a sample point $x\in S_w\cap T$.
+Almost surely $x\in K$, and $x\in H$ since $S_w\subseteq H$; hence $x\in G$, so $G$
+is nonempty and, by hypothesis, contains a ball of radius $r_0$.  Since
+$|(x-s)\cdot u|\le w/2$, the slab of half-width $L:=\frac{(\kappa-1)w}2$ around $x$
+satisfies $\{y:|(y-x)\cdot u|\le L\}\subseteq S'_{\kappa w}(u,s)$, so by
+Lemma~\ref{lem:cone},
+\[
+\mu(S_{\kappa w})\;\ge\;\rho_{\min}\vol\Bigl(G\cap\{|(y-x)\cdot u|\le L\}\Bigr)
+\;\ge\;c_*\min(L,2r_0)^n .
+\]
+If $L\le2r_0$ then $\min(L,2r_0)^n=L^n\ge\bigl(\frac{(\kappa-1)\ell_N}2\bigr)^n
+=\frac{32u_N}{c_*}$ by the definition of $\ell_N$ and $w\ge\ell_N$; if $L>2r_0$ then
+$c_*\min(L,2r_0)^n=c_*(2r_0)^n\ge32u_N$ by the definition of $N_0$.  In both cases
+\begin{equation}\label{eq:mass-big}
+\mu(S_{\kappa w})\;\ge\;32\,u_N,
+\end{equation}
+hence by \eqref{eq:lower},
+\begin{equation}\label{eq:emp-big}
+\emp(S_{\kappa w})\;\ge\;\tfrac34\,\mu(S_{\kappa w})\;\ge\;24\,u_N .
+\end{equation}
+
+\emph{Case 2a: $\emp(S_w)\le12u_N$.}  Then by \eqref{eq:emp-big},
+$\emp(S_{\kappa w})\ge24u_N\ge2\,\emp(S_w)$, proving \eqref{eq:goal}.
+
+\emph{Case 2b: $\emp(S_w)>12u_N$.}  By \eqref{eq:upper},
+$\mu(S_w)\ge\frac12\emp(S_w)$.  Proposition~\ref{prop:population} gives
+$\mu(S_{\kappa w})\ge\min\{\delta_0,(1+\sigma_0)\mu(S_w)\}$ with
+$\sigma_0=\frac{\kappa-1}{15\widetilde R}=10$ for our choice
+$\kappa=1+150\widetilde R$ (note $\kappa\ge151\ge4$).
+
+If $\mu(S_{\kappa w})\ge\delta_0$: since $\delta_0\ge16u_N$ (definition of $N_0$),
+\eqref{eq:lower} gives
+$\emp(S_{\kappa w})\ge\frac34\delta_0\ge\frac12\delta_0=\delta$, proving
+\eqref{eq:goal}.
+
+If $\mu(S_{\kappa w})\ge(1+\sigma_0)\mu(S_w)$: combining with
+\eqref{eq:mass-big}, \eqref{eq:lower} applies to $S_{\kappa w}$ and
+\[
+\emp(S_{\kappa w})\;\ge\;\tfrac34(1+\sigma_0)\,\mu(S_w)
+\;\ge\;\tfrac38(1+\sigma_0)\,\emp(S_w)
+\;=\;\tfrac38\cdot11\cdot\emp(S_w)\;\ge\;2\,\emp(S_w),
+\]
+proving \eqref{eq:goal}.
+
+Thus on $\mathcal E$, for every admissible $\mathcal L$, every truncated slab and
+every grid scale below $\beta$, the doubling inequality holds with
+$(\kappa,\delta,\sigma,\beta,\ell_N)$ and $\sigma=1$,
+$\delta=\frac12\delta_0=\frac{3\rho_{\min}\omega_nr_0^n}{32\widetilde R}$.
+\end{proof}
+
+\begin{remark}
+The proof gives more than stated: the doubling inequality holds at \emph{every}
+scale $w\in[\ell_N,\beta)$, not only on the geometric grid; and the same event
+$\mathcal E$ serves all truncation families simultaneously, so the truncation set of
+a DNN may change during training without leaving the scope of the theorem.  The
+constants have not been optimized.
+\end{remark}
+
+\section{Sharpness}\label{sec:sharp}
+
+\begin{proposition}[Thickness is necessary]\label{prop:sliver}
+Let $n\ge2$, $K=[0,1]^n$, $\mu=\mathrm{Leb}|_K$, and let $\kappa>1$,
+$\delta,\sigma,\beta,\ell>0$ with $\kappa\ell<\beta$ be given.  For
+$0<\varepsilon'<\min\{\delta,\,\beta/\kappa\}$ consider the truncation set
+$h=\{(e_2,\varepsilon')\}$ (padded by $k-1$ copies), with truncation region
+$G=\{x\in K:\ x_2\le\varepsilon'\}$.  Then the \emph{population} measure $\mu$
+violates the doubling inequality for the truncated slab with direction $u=e_2$ and
+center $s=(\tfrac12,\tfrac{\varepsilon'}2,\tfrac12,\dots)$ at every scale
+$w\in[\varepsilon',\beta/\kappa)$:
+\[
+\mu(S_{\kappa w})=\varepsilon'
+\;<\;\min\{\delta,\ (1+\sigma)\varepsilon'\}
+=\min\{\delta,\ (1+\sigma)\mu(S_w)\}.
+\]
+Consequently the empirical measure of an i.i.d.\ sample violates it as well for all
+large $N$, almost surely.  Hence no choice of constants in
+Definition~\ref{def:udc} holds uniformly over all truncation sets: a quantitative
+lower bound on the truncation regions, such as the $r_0$-thickness of
+Theorem~\ref{thm:main} (here the inradius of $G$ is $\varepsilon'/2\to0$), is
+necessary.
+\end{proposition}
+
+\begin{proof}
+For $w\ge\varepsilon'$ the truncated slab
+$S_w=\{x\in K:\ |x_2-\tfrac{\varepsilon'}2|\le\tfrac w2,\ x_2\le\varepsilon'\}$
+equals $G$, so $\mu(S_w)=\mu(S_{\kappa w})=\varepsilon'$, while
+$\min\{\delta,(1+\sigma)\varepsilon'\}>\varepsilon'$ because
+$\delta>\varepsilon'$ and $\sigma>0$.  Some required grid scale lies in
+$[\varepsilon',\beta)$: if $\ell\ge\varepsilon'$, take $i=0$, noting
+$\ell<\beta$; if $\ell<\varepsilon'$, take the smallest $i$ with
+$\ell\kappa^i\ge\varepsilon'$, which satisfies
+$\ell\kappa^i<\kappa\varepsilon'\le\beta$ since $\varepsilon'<\beta/\kappa$.  At
+that scale the doubling inequality fails.  For the empirical
+statement, $\emp(S_w)\to\mu(S_w)=\varepsilon'$ and
+$\emp(S_{\kappa w})\to\varepsilon'$ almost surely, while
+$\min\{\delta,(1+\sigma)\emp(S_w)\}\to\min\{\delta,(1+\sigma)\varepsilon'\}
+>\varepsilon'$.
+\end{proof}
+
+\begin{proposition}[The scaling factor cannot be too small]\label{prop:gap}
+Let $K=B^n_1$ be the unit ball, $\mu$ the uniform measure, $n\ge1$, and let
+$\kappa>1$, $\sigma>0$, $\beta>0$ be fixed.  There are constants
+$c_2(n,\kappa),c_3(n,\kappa)>0$ such that for all large $N$, with probability at
+least $c_3(n,\kappa)$, the sample $T$ admits a (trivially truncated) slab witnessing the failure
+of the doubling inequality at every scale
+$w\in\bigl[\ell,\ c_2(n,\kappa)N^{-2/(n+1)}\bigr)$ whenever $\delta\ge\frac2N$.
+Consequently, on an event of probability bounded below, the uniform doubling
+condition with constants $(\kappa,\delta,\sigma,\beta)$, $\delta\ge\frac2N$, for a
+family $\mathcal L$ containing a truncation set whose region is all of $K$, forces
+\[
+\ell\;\ge\;c_2(n,\kappa)\,N^{-2/(n+1)} .
+\]
+\end{proposition}
+
+\begin{proof}
+Let $F(h):=\mu(\{x:\ x_1>1-h\})$ be the cap mass; there are constants
+$c_4,c_5(n)>0$ with $c_4h^{(n+1)/2}\le F(h)\le c_5h^{(n+1)/2}$ for $h\in(0,\tfrac12]$
+(integrate the marginal density, which is comparable to $(1-t)^{(n-1)/2}$ near
+$t=1$).  Fix $\Lambda:=2\kappa$ and let $h_N:=N^{-2/(n+1)}$.  Consider the events
+\[
+\begin{aligned}
+A&:=\{\text{exactly one sample point has }x_1>1-h_N\},\\
+B&:=\{\text{no sample point has }x_1\in(1-\Lambda h_N,\,1-h_N]\}.
+\end{aligned}
+\]
+With $p_1:=F(h_N)\le c_5/N$ and
+$p_2:=F(\Lambda h_N)-F(h_N)\le c_5\Lambda^{(n+1)/2}/N$,
+\[
+\begin{aligned}
+\PP(A\cap B)&=N\,p_1\,(1-p_1-p_2)^{N-1}\\
+&\ge\;N\,\frac{c_4}{N}\Bigl(1-\frac{c_5(1+\Lambda^{(n+1)/2})}{N}\Bigr)^{N-1}
+\;\ge\;c_3(n,\kappa)>0
+\end{aligned}
+\]
+for all large $N$.  On $A\cap B$, let $x^*$ be the unique sample point with
+$x_1^*>1-h_N$; every other sample point has $x_1\le1-\Lambda h_N$, hence is at
+$e_1$-distance greater than $(\Lambda-1)h_N$ from $x^*$.  Consider the slab with
+$u=e_1$, center $s$ with $s\cdot e_1=x^*_1$, and trivial truncations.  For every
+$w$ with $\kappa w<2(\Lambda-1)h_N$, the slabs $S_w$ and $S_{\kappa w}$ contain
+$x^*$ and no other sample point, so
+$\emp(S_{\kappa w})=\frac1N<\min\{\delta,\ (1+\sigma)\frac1N\}$, violating the
+doubling inequality at scale $w$.  The violating range is
+$w<c_2h_N$ with $c_2:=\frac{2(\Lambda-1)}{\kappa}=\frac{2(2\kappa-1)}{\kappa}\ge2$.
+If $\ell<c_2N^{-2/(n+1)}=c_2h_N$, the grid scale $w=\ell$ itself lies in the
+violating range (and $\ell<\beta$ for large $N$), so the condition fails.
+\end{proof}
+
+\begin{proposition}[The rate is optimal with $n$ truncations]\label{prop:optimal}
+Let $\mu$ satisfy \eqref{eq:density} and let $k\ge n$. There is $r_0>0$, depending on $K$
+and $n$, such that the following holds for the family $\mathcal L$ of all truncation sets
+of size $k$ whose truncation regions contain a ball of radius $r_0$. For fixed
+$\kappa>1$ and $\delta,\sigma,\beta>0$, with probability tending to $1$ the uniform
+doubling condition with these constants fails for every global scaling factor
+\[
+\ell<\ell_N^-:=\frac{1}{\kappa\sqrt n}\Bigl(\frac{\log N}{2\rho_{\max}N}\Bigr)^{1/n}.
+\]
+\end{proposition}
+
+\begin{proof}
+Take $z$ and $r_1>0$ with $B(z,2r_1)\subset K$, and $r_0\le r_1/(2\sqrt n)$. For
+$x\in B(z,r_1)$ let $Q_x:=\{y:\ y_i\ge x_i,\ i=1,\dots,n\}$, an intersection of $n$
+half-spaces (repeat one of them if $k>n$). The region $Q_x\cap K$ contains the cube of
+side $r_1/\sqrt n$ with lower corner $x$, so it is admissible. With
+$u:=(1,\dots,1)/\sqrt n$ and centre $x$, the truncated slab is the simplex
+\[
+S_w=x+\Bigl\{v:\ v_i\ge0,\ \sum\nolimits_iv_i\le\tfrac{\sqrt n\,w}{2}\Bigr\}.
+\]
+Put $a:=\tfrac12\bigl(\log N/(2\rho_{\max}N)\bigr)^{1/n}$ and take $M$ disjoint cubes
+$C_j=p_j+[0,2a]^n$ inside $B(z,r_1)$, where $M$ is of order $a^{-n}$. Let $E_j$ be the
+event that $C_j$ holds exactly one sample point and that this point lies in
+$p_j+[0,a]^n$, and let $Z$ be the number of the events $E_j$ that occur. Write
+$q_j:=\mu(p_j+[0,a]^n)\ge\rho_{\min}a^n$ and $m_j:=\mu(C_j)\le\rho_{\max}(2a)^n$. Then
+$\PP(E_j)=Nq_j(1-m_j)^{N-1}$, and $m_j\le\log N/(2N)$, so
+$\E Z\ge N^{1/2+o(1)}\to\infty$. For $i\ne j$,
+\[
+\PP(E_i\cap E_j)=N(N-1)\,q_iq_j\,(1-m_i-m_j)^{N-2}\le(1+o(1))\,\PP(E_i)\,\PP(E_j),
+\]
+uniformly in $i,j$, because $(1-m_i)(1-m_j)\ge1-m_i-m_j$. Hence
+$\operatorname{Var}Z\le\E Z+o\bigl((\E Z)^2\bigr)$, and $\PP(Z\ge1)\to1$ by
+Chebyshev's inequality.
+
+On $E_j$ let $x$ be the sample point in $C_j$. No other sample point lies in
+$x+[0,a]^n$. For $w\le2a/(\kappa\sqrt n)=\ell_N^-$ both $S_w$ and $S_{\kappa w}$ lie in
+that cube and contain $x$, so each has empirical mass $1/N$, which is less than
+$\min\{\delta,(1+\sigma)/N\}$ for large $N$. A scaling factor $\ell<\ell_N^-$ has the
+grid scale $w=\ell$ in this range.
+\end{proof}
+
+\begin{proposition}[The ball without truncation]\label{prop:ball}
+Let $K$ be the unit ball, $\mu$ the uniform measure, and $\mathcal L$ a family of
+truncation sets whose truncation regions are all of $K$. With $\kappa=151$, $\sigma=1$,
+$\delta=3/32$ and any $\beta>0$, for all large $N$ the uniform doubling condition holds
+with probability at least $1-\frac1N$ with the global scaling factor
+\[
+\ell_N^{\circ}:=\frac{2}{\kappa-1}\Bigl(\frac{32\,u_N}{c_n}\Bigr)^{2/(n+1)},
+\qquad c_n:=\frac{2\,\omega_{n-1}}{(n+1)\,\omega_n},
+\]
+where $\omega_0:=1$, and where $u_N$ is the quantity defined in the proof of
+Theorem~\ref{thm:main}. Thus $\ell_N^{\circ}$ has order
+\[
+\Bigl(\frac{\log N}{N}\Bigr)^{2/(n+1)}.
+\]
+\end{proposition}
+
+\begin{proof}
+The projection of $\mu$ on a direction $u$ has density
+$(\omega_{n-1}/\omega_n)(1-t^2)^{(n-1)/2}$, which is even and unimodal. So among the
+windows $|t-u\cdot x|\le L$ with $x\in K$ and $L\le1$, the smallest mass is that of
+$[1-L,1]$, and
+\[
+\mu\bigl(\{y\in K:\ |u\cdot(y-x)|\le L\}\bigr)\ge
+\frac{\omega_{n-1}}{\omega_n}\int_0^Lh^{(n-1)/2}\,dh=c_n\,L^{(n+1)/2}.
+\]
+In Case 2 of the proof of Theorem~\ref{thm:main} use this in place of
+Lemma~\ref{lem:cone}, with $L=\min\{(\kappa-1)w/2,\,1\}$. For $w\ge\ell_N^{\circ}$ and $N$
+large it gives $\mu(S_{\kappa w})\ge32\,u_N$, which is \eqref{eq:mass-big}. The rest of
+that proof is unchanged, with $\widetilde R=1$ and $r_0=1$.
+\end{proof}
+
+\begin{remark}[Every $\kappa>1$]\label{rem:kappa}
+The condition $\kappa\ge4$ in Lemma~\ref{lem:1d} is used only in the case A2, where for
+general $\kappa>1$ one has $\sup_Iv\le e^{2/(\kappa-1)}v(p)$. So the lemma holds for every
+$\kappa>1$ with the growth factor $1+\sigma_\kappa/\widetilde R$, where
+$\sigma_\kappa:=\min\bigl\{\tfrac{\kappa-1}{2}e^{-1-2/(\kappa-1)},\,\tfrac{\kappa-1}{4e}\bigr\}$.
+Put $\theta:=\min\{\sigma_\kappa/\widetilde R,1\}$ and $\eta:=\theta/8$, and choose the
+scaling factor so that $\mu(S_{\kappa w})\ge4u_N/\eta^2$. On the event of
+Lemma~\ref{lem:relvc}, a set with $\mu(C)\ge u_N/\eta^2$ has
+$\emp(C)\ge(1-\eta)\mu(C)$, and a set with $\emp(C)\ge u_N/\eta^2$ has
+$\mu(C)\ge(1-\eta)\emp(C)$. The three cases of the proof above go through, since
+$(1-\eta)^2(1+\theta)\ge1+\theta/2$. Hence Theorem~\ref{thm:main} holds for every
+$\kappa>1$ with $\sigma=\theta/2$, the same $\delta$, and another constant in $\ell_N$.
+\end{remark}
+
+\begin{remark}
+Proposition~\ref{prop:sliver} shows that the thickness hypothesis cannot be removed, even
+for the population measure. Propositions \ref{prop:optimal} and \ref{prop:ball} show that
+the smallest admissible scaling factor depends on the truncations: it is of order
+$(\log N/N)^{1/n}$ for all thick truncation sets with $n$ or more truncations, and of order $N^{-2/(n+1)}$ up to logarithms in a ball
+without any.
+\end{remark}
+
+\section{Stability of accuracy for i.i.d.\ data}\label{sec:corollary}
+
+Theorem~\ref{thm:main} supplies the doubling hypothesis of
+\cite[Theorem 3.6]{ShmaloUDC}.  With probability at least $1-\frac1N$ over the
+sample, and for $N$ large enough that $\ell_N<1$, that theorem applies to every
+network in its class whose truncation set has $r_0$-thick regions relative to $K$ and
+which satisfies its remaining assumptions at the initial time $t_0$, on the sizes of
+the good and bad sets and on the constants in its condition (17).  As in \cite{ShmaloUDC}, where it is a standing assumption, the loss at the later
+time is to be at most its value at $t_0$.  The constant $C_2$ of that theorem is then
+evaluated with $(\kappa,\delta,\sigma,\beta,\ell_N)$.  How good the resulting
+accuracy bound is for a given network is not examined here.
+
+\section*{Open problems}
+
+\begin{enumerate}
+\item \emph{Between no truncation and $n$ truncations.} For $1\le k\le n-1$, what is the
+smallest admissible scaling factor in a ball? A heuristic count at a point where the $k$
+faces meet the sphere suggests the order $(\log N/N)^{2/(n+1+k)}$. This agrees with
+Proposition~\ref{prop:ball} at $k=0$, and at $k=n-1$ it already equals the rate of
+Proposition~\ref{prop:optimal}. Neither bound is proved: Lemma~\ref{lem:cone} gives volume
+of order $L^n$ and does not use the curvature of $\partial K$.
+\item \emph{Gaussian data.} What is the smallest scaling factor for Gaussian samples? It
+is at least of order $(\log N)^{-1/2}$, because the two largest first coordinates are
+that far apart with probability bounded below. So no power of $N$ is possible, and the
+cone estimate, which uses the diameter of $K$, has to be replaced.
+\item \emph{Data near a manifold.} For samples from a smooth measure on a curved
+manifold of dimension $m<n$, is the rate governed by $m$ instead of $n$? The slices of
+a manifold need not have log-concave volume, so the argument through Brunn--Minkowski
+is not available. A statement for the measure itself, with a threshold that depends on
+the slab, is \cite[Theorem 3.5]{BJS}.
+\item \emph{Densities that vanish.} Which conditions on $\rho$ can replace
+$\rho_{\min}>0$? Some condition is needed. Let $\rho$ live on two separated balls in $K$,
+and truncate by a half-space that contains one ball and a thin sliver of the other. The
+region contains a ball, and doubling fails as in Proposition~\ref{prop:sliver}.
+\item \emph{The growth constant.} For uniform data and $\kappa=2$, what is the largest
+$\sigma$ for which the condition holds with high probability at scales tending to $0$?
+Remark~\ref{rem:kappa} gives a positive one.
+\end{enumerate}
+
+\section*{Data and code}
+The paper uses no data and no programs.
+
+\section*{Funding}
+The research program was supported by the European Research Council (ERC) under the
+European Union's Horizon Europe research and innovation program (grant agreement
+No.~101041711), by Convex Nexus Capital, by the Israel Science Foundation (ISF Grant
+4101/25), and by Axia through the BRAG Research Partnership. Google Cloud provided
+computational resources to the program through its education credits program (credit
+530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role there.
+Convex Nexus Capital is named in the funding statement above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This work is part of a broader research project on the use of AI in mathematical
+research. The author directed the work and is responsible for the content of the paper
+and for decisions concerning its dissemination. Anthropic Claude proved the theorem and wrote the text. Further Claude sessions
+checked the proofs and the account of earlier work and added
+Propositions~\ref{prop:optimal} and~\ref{prop:ball} and Remark~\ref{rem:kappa}. Checks
+by AI systems do not constitute external peer review.
+
+\section*{Table of symbols}
+\label{sec:symbols}
+\begin{center}
+\begin{tabular}{ll}
+\hline
+$K$, $D$ & convex body carrying the data, and its diameter\\
+$\mu$, $\rho$ & sampling measure and its density\\
+$\rho_{\min}$, $\rho_{\max}$, $\widetilde R$ & bounds on the density and their ratio\\
+$N$, $T$, $\emp$ & sample size, sample, empirical measure\\
+$u$, $s$, $w$ & direction, centre and width of a slab\\
+$S'_w$, $S_w$ & slab and truncated slab\\
+$H$, $G$ & intersection of the truncating half-spaces, and $H\cap K$\\
+$k$, $\mathcal L$ & number of truncations and family of truncation sets\\
+$r_0$ & radius of a ball inside each truncation region\\
+$\kappa$, $\sigma$, $\delta$, $\beta$ & doubling constant, growth constant, mass cap, largest width\\
+$\ell$, $\ell_N$ & scaling factor, and the one of Theorem~\ref{thm:main}\\
+$\omega_n$, $b_n$ & volume of the unit ball; constant of Lemma~\ref{lem:cone}\\
+$d_{n,k}$, $u_N$ & bound on the VC dimension; deviation level\\
+$\sigma_0$, $\delta_0$ & growth and cap for the population measure\\
+$\ell_N^-$, $\ell_N^{\circ}$, $c_n$ & scales and constant of Propositions~\ref{prop:optimal}, \ref{prop:ball}\\
+\hline
+\end{tabular}
+\end{center}
+
+\begin{thebibliography}{9}
+
+\bibitem{BJS}
+L.~Berlyand, P.-E.~Jabin and C.~A.~Safsten,
+\emph{Stability for the training of deep neural networks and other classifiers},
+Math.\ Models Methods Appl.\ Sci.\ \textbf{31} (2021), no.~11, 2345--2390;
+arXiv:2002.04122.
+
+\bibitem{BJS2}
+L.~Berlyand and P.-E.~Jabin,
+\emph{Mathematics of Deep Learning: An Introduction},
+De Gruyter, Berlin, 2023.
+
+\bibitem{ShmaloUDC}
+Y.~Shmalo,
+\emph{Stability of accuracy for the training of DNNs via the uniform doubling
+condition},
+Ann.\ Math.\ Artif.\ Intell.\ (2024), DOI 10.1007/s10472-023-09919-1;
+arXiv:2210.08415.
+
+\bibitem{VC71}
+V.~N.~Vapnik and A.~Ya.~Chervonenkis,
+\emph{On the uniform convergence of relative frequencies of events to their
+probabilities},
+Theory Probab.\ Appl.\ \textbf{16} (1971), 264--280.
+
+\bibitem{VC74}
+V.~N.~Vapnik and A.~Ya.~Chervonenkis,
+\emph{Theory of Pattern Recognition},
+Nauka, Moscow, 1974 (in Russian).
+
+\bibitem{Vapnik}
+V.~N.~Vapnik,
+\emph{Statistical Learning Theory},
+Wiley, New York, 1998.
+
+\bibitem{BEHW}
+A.~Blumer, A.~Ehrenfeucht, D.~Haussler and M.~K.~Warmuth,
+\emph{Learnability and the Vapnik--Chervonenkis dimension},
+J.\ Assoc.\ Comput.\ Mach.\ \textbf{36} (1989), no.~4, 929--965.
+
+\bibitem{AnthonyBartlett}
+M.~Anthony and P.~L.~Bartlett,
+\emph{Neural Network Learning: Theoretical Foundations},
+Cambridge University Press, Cambridge, 1999.
+
+\bibitem{BBL}
+S.~Boucheron, O.~Bousquet and G.~Lugosi,
+\emph{Theory of classification: a survey of some recent advances},
+ESAIM Probab.\ Stat.\ \textbf{9} (2005), 323--375.
+
+\bibitem{Gardner}
+R.~J.~Gardner,
+\emph{The Brunn--Minkowski inequality},
+Bull.\ Amer.\ Math.\ Soc.\ (N.S.) \textbf{39} (2002), no.~3, 355--405.
+
+\end{thebibliography}
+
+\end{document}
